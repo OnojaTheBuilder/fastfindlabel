@@ -16,7 +16,7 @@ form{display:grid;gap:1.1rem}fieldset{border:0;padding:0;margin:0;display:grid;g
 .opt{display:flex;gap:.8rem;align-items:center;padding:.9rem 1rem;border:2px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;font-weight:500}
 .opt input{width:1.3rem;height:1.3rem;accent-color:var(--ink)}.opt:has(input:checked){background:var(--sun)}
 .f{display:grid;gap:.3rem;font-weight:500}.f small{color:var(--mut);font-weight:400}
-.f small.telhint{color:var(--ink)}
+.f small.telhint,.f.tellabel{color:#1d4ed8}
 input[type=text],input[type=email],input[type=tel],select{font:inherit;width:100%;min-width:0;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
 .g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem}
 .total{font-size:1.3rem;margin:.4rem 0}
