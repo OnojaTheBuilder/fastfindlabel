@@ -33,7 +33,7 @@ export const C = {
   },
   form: {
     choose: "Choose your labels",
-    tel: "Phone number to print on the label",
+    tel: "Phone number to print on the label.",
     telHint: "10-digit US number of a relative or friend, <strong>NOT</strong> the number of the phone being labeled.",
     name: "Your name", email: "Your email", street: "Street address", apt: "Apt/Suite (optional)",
     city: "City", state: "State", zip: "ZIP",
