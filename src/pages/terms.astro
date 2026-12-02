@@ -9,7 +9,7 @@ const pick = (t) => C.policies.find((p) => p.t === t)?.body || [];
 <h1>Terms, Shipping &amp; Returns</h1>
 <p class="meta">{C.policyNote}</p>
 <h2>Prices</h2>
-<ul>{C.price.map((p) => <li>{p.q} labels: ${p.p}, plus ${C.shipping} shipping</li>)}<li>{C.facility.note}</li></ul>
+<ul>{C.price.map((p) => <li>{p.q} labels: ${p.p}{p.free ? `, ${C.freeShip}` : `, plus $${C.shipping} shipping`}</li>)}<li>{C.facility.note}</li></ul>
 <h2>Shipping</h2>{pick('Shipping').map((x) => <p>{x}</p>)}
 <h2>Returns and refunds</h2>{pick('Returns and refunds').map((x) => <p>{x}</p>)}
 <h2>Terms</h2>{pick('Terms').map((x) => <p>{x}</p>)}

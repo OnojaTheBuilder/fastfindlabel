@@ -94,8 +94,8 @@ export function validateOrder(b) {
   const o = {
     pack_q: PACKS[pack].q,
     facility: facility ? str(b.facilityName, 100) : '',
-    shipping: facility ? 0 : SHIPPING,
-    total: PACKS[pack].p + (facility ? 0 : SHIPPING),
+    shipping: facility || PACKS[pack].free ? 0 : SHIPPING,
+    total: PACKS[pack].p + (facility || PACKS[pack].free ? 0 : SHIPPING),
     tel: `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`,
     name: str(b.name, 80), email: str(b.email, 120).toLowerCase(),
     street: str(b.street, 100), apt: str(b.apt, 40), city: str(b.city, 60),

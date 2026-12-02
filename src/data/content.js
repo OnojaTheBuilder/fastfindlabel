@@ -20,7 +20,8 @@ export const C = {
   trust: "Your privacy is guaranteed! The phone number you give us is used only to print your label. We never call, text, sell or share it.",
   give: "🎗️ $1 from every order is donated to children's cancer research.",
   // Prices are before shipping. Confirm the 4 and 6 label prices with Bob.
-  price: [{ q: 2, p: 10 }, { q: 4, p: 18 }, { q: 6, p: 25 }],
+  price: [{ q: 2, p: 10 }, { q: 4, p: 18 }, { q: 6, p: 25 }, { q: 20, p: 60, free: true }],
+  freeShip: "free shipping",
   shipping: 3,
   // Nursing homes and senior care facilities: no shipping charge, facility name required.
   facility: {
@@ -63,7 +64,7 @@ export const C = {
   policyNote: "Last updated November 2026.",
   policies: [
     { t: "Shipping", body: [
-      "We ship to US addresses only. Shipping is $3 per order, any size.",
+      "We ship to US addresses only. Shipping is $3 per order. The 20-label pack ships free.",
       "Labels are mailed by US Mail. Please allow 5 to 7 days for delivery."
     ] },
     { t: "Returns and refunds", body: [

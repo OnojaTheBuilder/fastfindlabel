@@ -9,9 +9,9 @@ if (f) {
   const fmt = (v) => { let d = v.replace(/\D/g, ''); if (d.length > 10 && d[0] === '1') d = d.slice(1); d = d.slice(0, 10); return d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d; };
   const pk = () => C.price[+f.pack.value];
   let fac = false;
-  const ship = () => (fac ? 0 : C.shipping);
+  const ship = () => (fac || pk().free ? 0 : C.shipping);
   const total = () => pk().p + ship();
-  const upd = () => { tot.textContent = fac ? `$${total()} (${C.facility.noShip})` : `$${pk().p} + $${C.shipping} shipping = $${total()}`; };
+  const upd = () => { tot.textContent = fac ? `$${total()} (${C.facility.noShip})` : pk().free ? `$${total()} (${C.freeShip})` : `$${pk().p} + $${C.shipping} shipping = $${total()}`; };
   // Care facility mode: no shipping charge, facility name required.
   const facBtn = $('#facToggle');
   if (facBtn) facBtn.addEventListener('click', () => {
@@ -21,7 +21,7 @@ if (f) {
     $('#aptLabel').textContent = fac ? C.facility.apt : C.form.apt;
     facBtn.textContent = fac ? C.facility.back : C.facility.link;
     facBtn.setAttribute('aria-pressed', String(fac));
-    for (const s of f.querySelectorAll('.opt span[data-q]')) s.textContent = fac ? `${s.dataset.q} labels $${s.dataset.p} (${C.facility.noShip})` : `${s.dataset.q} labels $${s.dataset.p} + $${C.shipping} shipping`;
+    for (const s of f.querySelectorAll('.opt span[data-q]')) s.textContent = fac ? `${s.dataset.q} labels $${s.dataset.p} (${C.facility.noShip})` : s.dataset.free ? `${s.dataset.q} labels $${s.dataset.p} ${C.freeShip}` : `${s.dataset.q} labels $${s.dataset.p} + $${C.shipping} shipping`;
     upd();
     if (fac) $('#facName').focus();
   });
