@@ -7,7 +7,8 @@ export const C = {
   seoDescription: "Phone return labels with the number of someone you trust, so whoever finds your lost phone has a number to call. Waterproof, no app. From $10, USA.",
   intro: [
     "An adhesive label with the phone number of someone you trust, a relative or close friend, <strong>NOT</strong> the number of the lost phone.",
-    "The label can be placed on the back of your phone or on the phone case. It is thermal printed, smear proof and waterproof."
+    "The label can be placed on the back of your phone or on the phone case. It is thermal printed, smear proof and waterproof.",
+    "A Fast Find Label could also be used for car & house keys, wallets, purses, golf clubs, glasses & sunglasses, chargers, umbrellas, luggage, passports, headphones, bags and anything else you have a tendency to misplace or lose."
   ],
   images: [
     { src: "/images/phone-back.jpg", alt: "Phone back with a Fast Find Label sticker near the bottom", w: 491, h: 900 },
