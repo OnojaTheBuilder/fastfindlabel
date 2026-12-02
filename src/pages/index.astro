@@ -23,7 +23,7 @@ const schema = [
 ---
 <Base schema={schema}>
 <header><h1>{C.brand}</h1><p class="tag"><button type="button" id="mapOpen" class="taglink" aria-haspopup="dialog">{C.tagline}</button></p></header>
-<section class="what">{C.intro.map((t) => <p set:html={t} />)}</section>
+<section class="what">{C.intro.map((t) => <p set:html={t} />)}<p class="trust give">{C.give}</p></section>
 <section class="pics">{C.images.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} decoding="async" />)}</section>
 <section id="order" class="get">
 <h2>{C.get}</h2>
