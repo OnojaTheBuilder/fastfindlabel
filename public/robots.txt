@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /partner/
 Sitemap: https://fastfindlabel.com/sitemap.xml

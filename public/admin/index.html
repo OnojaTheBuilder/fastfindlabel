@@ -45,6 +45,11 @@ input{font:inherit;padding:.6rem .7rem;border:2px solid var(--ink);border-radius
 textarea{width:100%;min-height:8rem;font:14px/1.4 ui-monospace,monospace;border:2px solid var(--ink);border-radius:10px;padding:.5rem}
 label.cap{display:flex;align-items:center;gap:.4rem;font-weight:600}
 label.cap input{width:5.5rem}
+.ref{font-weight:800;background:var(--sun);border-radius:8px;padding:.1rem .5rem;font-size:.85rem}
+details.panel summary{cursor:pointer;font-weight:800;font-size:1.05rem}
+.partner{border-top:1px solid #dfe7d6;padding:.8rem 0}.partner:first-child{border-top:0}
+.partner .nums{font-weight:700;margin:.2rem 0 .4rem}
+.plink{font-size:.9rem;word-break:break-all;margin:.15rem 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -104,6 +109,17 @@ label.cap input{width:5.5rem}
     </div>
 
     <div id="list" aria-live="polite"></div>
+
+    <details class="panel" id="partnersBox" style="margin-top:1.5rem">
+      <summary>Partners (people who share your link)</summary>
+      <p class="meta" style="margin:.6rem 0">Each partner gets their own link. Orders that come through it are tagged with their name, and they can see their own order count on their private page (no customer details).</p>
+      <div id="partners"></div>
+      <form id="addPartner" class="row" style="margin-top:.8rem">
+        <input id="pName" placeholder="Partner's first name" maxlength="60" required style="flex:1;min-width:12rem" />
+        <button type="submit" class="small">Add partner</button>
+      </form>
+      <p class="msg" id="partnerMsg" role="status" aria-live="polite"></p>
+    </details>
   </section>
 </main>
 <script src="/admin/admin.js" defer></script>

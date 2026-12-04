@@ -1,5 +1,5 @@
 // POST /api/orders/create: validate the form, price it on the server, create the PayPal order, save as pending.
-import { json, fail, db, shopStatus, validateOrder, newId, paypal, limited, ip, today } from '../../../server/lib.js';
+import { json, fail, db, shopStatus, validateOrder, newId, paypal, limited, ip, today, normRef } from '../../../server/lib.js';
 import { C } from '../../../src/data/content.js';
 
 export async function onRequestPost({ request, env }) {
@@ -34,10 +34,13 @@ export async function onRequestPost({ request, env }) {
       return fail('PayPal could not start the payment. Please check your address and try again.', 502);
     }
     const d = await db(env);
-    await d.prepare(`INSERT INTO orders (id, created_at, day, status, pack_q, total, tel, name, email, street, apt, city, state, zip, paypal_order_id, site, facility)
-      VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    // Credit a partner only if the code is one Bob set up.
+    let ref = normRef(body.ref);
+    if (ref && !(await d.prepare('SELECT 1 FROM partners WHERE code = ?').bind(ref).first())) ref = '';
+    await d.prepare(`INSERT INTO orders (id, created_at, day, status, pack_q, total, tel, name, email, street, apt, city, state, zip, paypal_order_id, site, facility, ref)
+      VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(id, new Date().toISOString(), today(), order.pack_q, order.total, order.tel, order.name, order.email,
-        order.street, order.apt, order.city, order.state, order.zip, pp.data.id, 'fastfindlabel', order.facility || null).run();
+        order.street, order.apt, order.city, order.state, order.zip, pp.data.id, 'fastfindlabel', order.facility || null, ref || null).run();
     return json({ ok: true, id: pp.data.id });
   } catch (e) {
     console.log('create error', e && e.stack);

@@ -58,7 +58,7 @@
     if (!data.orders.length) { L.innerHTML = `<p class="empty">${filter === 'unprinted' ? 'All caught up. No orders waiting to print.' : 'No orders here yet.'}</p>`; return; }
     L.innerHTML = data.orders.map((o) => `
       <article class="order${o.status === 'check' ? ' check' : ''}" data-id="${esc(o.id)}">
-        <div class="row spread"><span><span class="pack">${o.pack_q} labels</span>${o.facility ? ' <span class="fac">Care facility</span>' : ''}</span><span class="status">${esc(label(o.status))}</span></div>
+        <div class="row spread"><span><span class="pack">${o.pack_q} labels</span>${o.facility ? ' <span class="fac">Care facility</span>' : ''}${o.ref ? ` <span class="ref">via ${esc(o.ref)}</span>` : ''}</span><span class="status">${esc(label(o.status))}</span></div>
         <div class="tel">${esc(o.tel)}</div>
         ${o.status === 'check' ? '<p class="warn">PayPal flagged this payment (amount mismatch or still pending). Check it in PayPal before shipping.</p>' : ''}
         <div class="addr"><strong>${esc(o.name)}</strong><br>${o.facility ? `${esc(o.facility)}<br>` : ''}${esc([o.street, o.apt].filter(Boolean).join(' '))}<br>${esc(o.city)} ${esc(o.state)} ${esc(o.zip)}</div>
@@ -126,6 +126,39 @@
   const cancelBatch = () => { batch = []; $('#batch').hidden = true; $('#copyFallback').hidden = true; };
   $('#cancelBatch').addEventListener('click', cancelBatch);
   const msg = (t) => { $('#toolMsg').textContent = t; };
+
+  // Partners
+  const pmsg = (t) => { $('#partnerMsg').textContent = t; };
+  async function loadPartners() {
+    const { partners } = await api('/api/admin/partners');
+    const base = location.origin;
+    $('#partners').innerHTML = partners.length ? partners.map((p) => `
+      <div class="partner" data-code="${esc(p.code)}">
+        <strong>${esc(p.name)}</strong>
+        <div class="nums">${p.month} this month · ${p.orders} orders total · ${p.labels} labels</div>
+        <div class="plink">Link to share: <strong>${esc(base)}/?ref=${esc(p.code)}</strong></div>
+        <div class="plink">Their private page: <strong>${esc(base)}/partner/?k=${esc(p.key)}</strong></div>
+        <div class="row" style="margin-top:.4rem">
+          <button type="button" class="small ghost" data-copy="${esc(base)}/?ref=${esc(p.code)}">Copy link</button>
+          <button type="button" class="small ghost" data-copy="${esc(base)}/partner/?k=${esc(p.key)}">Copy private page</button>
+          <button type="button" class="link" data-remove="${esc(p.code)}">Remove</button>
+        </div>
+      </div>`).join('') : '<p class="meta">No partners yet.</p>';
+  }
+  $('#partnersBox').addEventListener('toggle', () => { if ($('#partnersBox').open) loadPartners().catch((e) => pmsg(e.message)); });
+  $('#addPartner').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try { await api('/api/admin/partners', { method: 'POST', body: JSON.stringify({ name: $('#pName').value }) }); $('#pName').value = ''; pmsg('Partner added.'); await loadPartners(); }
+    catch (err) { pmsg(err.message); }
+  });
+  $('#partners').addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-copy]'), r = e.target.closest('[data-remove]');
+    if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); pmsg('Copied.'); } catch { pmsg(c.dataset.copy); } }
+    if (r) {
+      if (r.dataset.sure !== '1') { r.dataset.sure = '1'; r.textContent = 'Tap again to remove'; return; }
+      try { await api('/api/admin/partners', { method: 'DELETE', body: JSON.stringify({ code: r.dataset.remove }) }); pmsg('Removed.'); await loadPartners(); } catch (err) { pmsg(err.message); }
+    }
+  });
 
   load().catch((e) => { if (e.message !== 'login') { show('login'); $('#loginMsg').textContent = e.message; } });
   setInterval(() => { if (!$('#app').hidden && !batch.length) load().catch(() => {}); }, 60000);

@@ -44,3 +44,9 @@ Never put secrets in the code or in chat.
 ### Opening and pausing orders
 Bob does it in `/admin/` (Open orders / Pause orders). The shop also stays closed if PayPal settings are missing
 or the daily limit is reached.
+
+## Partners (referral links)
+In `/admin/` open **Partners**, type a name and tap **Add partner**. Each partner gets:
+- a link to share: `https://fastfindlabel.com/?ref=name` (remembered on the buyer's device for 30 days), and
+- a private page `https://fastfindlabel.com/partner/?k=…` showing only their own order counts (no customer details).
+Orders from a partner show a yellow "via name" tag. Only paid orders count; refunded or flagged ones don't.

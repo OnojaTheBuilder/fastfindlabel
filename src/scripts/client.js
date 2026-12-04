@@ -2,6 +2,18 @@ import { C } from '../data/content.js';
 const $ = (s) => document.querySelector(s);
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 
+// Partner link (fastfindlabel.com/?ref=name): remember it for 30 days so the partner gets credit.
+const REF_DAYS = 30;
+const ref = (() => {
+  const fresh = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase();
+  try {
+    if (/^[a-z0-9][a-z0-9-]{1,29}$/.test(fresh)) { localStorage.setItem('ffl_ref', JSON.stringify({ c: fresh, t: Date.now() })); return fresh; }
+    const s = JSON.parse(localStorage.getItem('ffl_ref') || 'null');
+    if (s && Date.now() - s.t < REF_DAYS * 864e5) return s.c;
+  } catch { /* storage blocked */ }
+  return /^[a-z0-9][a-z0-9-]{1,29}$/.test(fresh) ? fresh : '';
+})();
+
 // Order form
 const f = $('#of');
 if (f) {
@@ -25,7 +37,7 @@ if (f) {
     upd();
     if (fac) $('#facName').focus();
   });
-  const data = () => Object.fromEntries(new FormData(f));
+  const data = () => ({ ...Object.fromEntries(new FormData(f)), ref });
   const say = (t) => { done.textContent = t; done.hidden = false; done.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); };
   tn.addEventListener('input', () => { tn.value = fmt(tn.value); });
   f.addEventListener('change', upd); upd();

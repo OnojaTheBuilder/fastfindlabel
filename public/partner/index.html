@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>Your orders · Fast Find Label</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+:root{--bg:#F3F8EE;--ink:#13294B;--mut:#46587A;--sun:#FFD84D;--mint:#BFEBD3;--sky:#BDE0FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.4rem 16px 4rem}
+h1{font-size:1.6rem;margin:0 0 .3rem}
+.sub{color:var(--mut);margin:0 0 1.2rem}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:1rem;margin:0 0 1rem}
+.link{font-weight:800;word-break:break-all;font-size:1.05rem;margin:.3rem 0 .7rem}
+button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;padding:.6rem 1.1rem;cursor:pointer}
+button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.num{background:var(--sky);border-radius:14px;padding:.7rem .5rem;text-align:center}
+.num:first-child{background:var(--sun)}.num:last-child{background:var(--mint)}
+.num b{display:block;font-size:2rem;line-height:1.1}
+.num span{font-size:.85rem;font-weight:600}
+ul{list-style:none;padding:0;margin:.4rem 0 0}li{padding:.45rem 0;border-top:1px solid #dfe7d6;display:flex;justify-content:space-between}
+li:first-child{border-top:0}
+.mut{color:var(--mut)}
+.msg{color:var(--mut);min-height:1.4em;margin:.5rem 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p id="err" class="card" hidden></p>
+  <section id="app" hidden>
+    <h1 id="hi"></h1>
+    <p class="sub">Your Fast Find Label orders. This page updates by itself.</p>
+    <div class="card">
+      <strong>Your link to share</strong>
+      <p class="link" id="link"></p>
+      <button type="button" id="copy">Copy my link</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="nums">
+      <div class="num"><b id="month">0</b><span>orders this month</span></div>
+      <div class="num"><b id="orders">0</b><span>orders total</span></div>
+      <div class="num"><b id="labels">0</b><span>labels total</span></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <strong>Recent orders from your link</strong>
+      <ul id="recent"></ul>
+    </div>
+    <p class="mut" style="font-size:.9rem">Only paid orders count. Refunded orders are taken off. Keep this page private: it's your own link.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const k = new URLSearchParams(location.search).get('k') || '';
+  const day = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); };
+  async function load() {
+    try {
+      const r = await fetch('/api/partner?k=' + encodeURIComponent(k), { cache: 'no-store' });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong. Please try again later.');
+      $('#err').hidden = true; $('#app').hidden = false;
+      $('#hi').textContent = 'Hi ' + j.name + '!';
+      $('#link').textContent = j.link;
+      $('#month').textContent = j.month; $('#orders').textContent = j.orders; $('#labels').textContent = j.labels;
+      const ul = $('#recent'); ul.textContent = '';
+      if (!j.recent.length) { const li = document.createElement('li'); li.className = 'mut'; li.textContent = 'No orders yet. Share your link to get started!'; ul.append(li); }
+      for (const o of j.recent) { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = day(o.day); const b = document.createElement('span'); b.textContent = o.pack_q + ' labels'; li.append(a, b); ul.append(li); }
+    } catch (e) { if ($('#app').hidden) { $('#err').hidden = false; $('#err').textContent = e.message; } }
+  }
+  $('#copy').addEventListener('click', async () => {
+    const t = $('#link').textContent;
+    try { await navigator.clipboard.writeText(t); $('#msg').textContent = 'Copied! Paste it in your post.'; }
+    catch { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('#link')); sel.removeAllRanges(); sel.addRange(rg); $('#msg').textContent = 'Selected. Now tap Copy.'; }
+  });
+  load(); setInterval(load, 120000);
+})();
+</script>
+</body>
+</html>

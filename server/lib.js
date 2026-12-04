@@ -29,13 +29,21 @@ export async function db(env) {
       env.DB.prepare('CREATE INDEX IF NOT EXISTS orders_status ON orders(status, created_at)'),
       env.DB.prepare('CREATE INDEX IF NOT EXISTS orders_pp ON orders(paypal_order_id)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)'),
-      env.DB.prepare('CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)')
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS partners (code TEXT PRIMARY KEY, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL)')
     ]);
-    try { await env.DB.prepare('ALTER TABLE orders ADD COLUMN facility TEXT').run(); } catch (e) { /* already there */ }
+    for (const col of ['facility', 'ref']) {
+      try { await env.DB.prepare(`ALTER TABLE orders ADD COLUMN ${col} TEXT`).run(); } catch (e) { /* already there */ }
+    }
     ready = true;
   }
   return env.DB;
 }
+
+// Partner (referral) codes: lowercase letters, numbers and dashes, as used in fastfindlabel.com/?ref=code
+export const normRef = (v) => { const c = String(v ?? '').trim().toLowerCase(); return /^[a-z0-9][a-z0-9-]{1,29}$/.test(c) ? c : ''; };
+// Orders that count for a partner: paid and not refunded or flagged.
+export const CREDITED = "status IN ('paid','printed','shipped')";
 
 export async function getSettings(env) {
   const d = await db(env);
