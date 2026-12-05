@@ -39,7 +39,11 @@ if (f) {
   });
   const data = () => ({ ...Object.fromEntries(new FormData(f)), ref });
   const say = (t) => { done.textContent = t; done.hidden = false; done.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); };
-  tn.addEventListener('input', () => { tn.value = fmt(tn.value); });
+  // Live label preview: show the number as it will print (555-555-5555 style).
+  const lpNum = $('#lpNum');
+  const showLabel = () => { if (!lpNum) return; const d = tn.value.replace(/\D/g, ''); lpNum.textContent = d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d ? (d + '__________').slice(0, 10).replace(/^(.{3})(.{3})(.{4})$/, '$1-$2-$3') : C.form.preview.blank; lpNum.classList.toggle('typed', !!d); };
+  tn.addEventListener('input', () => { tn.value = fmt(tn.value); showLabel(); });
+  showLabel();
   f.addEventListener('change', upd); upd();
   const paused = $('#paused');
   // Ask the server whether the shop is open (Bob's switch in /admin) and which PayPal ID to use.

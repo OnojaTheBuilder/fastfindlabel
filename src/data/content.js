@@ -37,6 +37,8 @@ export const C = {
     choose: "Choose your labels",
     tel: "Phone number to print on the label.",
     telHint: "10-digit US number of a relative or friend, <strong>NOT</strong> the number of the phone being labeled.",
+    // Live label preview under the phone box. The number updates as the customer types.
+    preview: { title: "Your label will look like this:", line: "if found, call", blank: "555-555-5555", foot: "© 2026 RFR fastfindlabel" },
     name: "Your name", email: "Your email", street: "Street address", apt: "Apt/Suite (optional)",
     city: "City", state: "State", zip: "ZIP",
     total: "Order total", pay: "Pay with PayPal",
