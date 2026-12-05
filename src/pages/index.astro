@@ -36,7 +36,7 @@ const schema = [
 <input type="hidden" name="facility" id="facFlag" value="" />
 <p class="facnote" id="facNote" hidden>{C.facility.note}</p>
 <fieldset><legend>{f.choose}</legend>{C.price.map((p, i) => <label class="opt"><input type="radio" name="pack" value={i} checked={i === 0} /> <span data-q={p.q} data-p={p.p} data-free={p.free ? '1' : undefined}>{p.free ? `${p.q} labels $${p.p} ${C.freeShip}` : `${p.q} labels $${p.p} + $${C.shipping} shipping`}</span></label>)}</fieldset>
-<label class="f tellabel">{f.tel}<input id="tn" name="tel" type="tel" inputmode="tel" required pattern={telPat} placeholder="(555) 555-5555" autocomplete="off" /><small class="telhint" set:html={f.telHint}></small></label>
+<label class="f tellabel">{f.tel}<input id="tn" name="tel" type="tel" inputmode="tel" required pattern={telPat} placeholder="(555) 555-5555" autocomplete="off" /><small class="telhint" set:html={f.telHint}></small><small class="telhint" set:html={f.telLook}></small></label>
 <label class="f">{f.name}<input name="name" type="text" required autocomplete="name" /></label>
 <label class="f">{f.email}<input name="email" type="email" required autocomplete="email" /></label>
 <label class="f" id="facNameWrap" hidden>{C.facility.name}<input id="facName" name="facilityName" type="text" maxlength="100" autocomplete="organization" /></label>

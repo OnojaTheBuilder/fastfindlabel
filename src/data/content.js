@@ -37,6 +37,7 @@ export const C = {
     choose: "Choose your labels",
     tel: "Phone number to print on the label.",
     telHint: "10-digit US number of a relative or friend, <strong>NOT</strong> the number of the phone being labeled.",
+    telLook: "Your label will look <strong>exactly</strong> like those in the images, except the 555 number will be the phone number submitted on the order form.",
     name: "Your name", email: "Your email", street: "Street address", apt: "Apt/Suite (optional)",
     city: "City", state: "State", zip: "ZIP",
     total: "Order total", pay: "Pay with PayPal",
