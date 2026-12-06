@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { C } from '../data/content.js';
+import { states } from '../data/states.js';
+const f = C.form, P = C.pill;
+const zipPat = String.raw`\d{5}(-?\d{4})?`;
+---
+<Base title={`${P.title} · ${C.brand}`} description="Custom pillbox medication labels: up to 20 labels with medication, dosage, how often and instructions. Free shipping in the USA." path="/pillbox/">
+<header><h1>{C.brand}</h1><p class="tag"><a class="taglink" href="/">{P.back}</a></p></header>
+<section id="order" class="get">
+<h2>{P.title}</h2>
+<p class="what1">{P.intro}</p>
+<p class="ship"><strong>{P.priceNote}</strong><br />{C.shipNote}<br />{C.delivery}</p>
+<p class="trust">{P.privacy}</p>
+<p class="trust give">{C.give}</p>
+<p class="paused" id="paused" role="status" hidden>{C.pausedNote}</p>
+<form id="pf">
+<div id="meds"></div>
+<template id="medTpl"><fieldset class="med">
+<legend><span class="medn"></span><button type="button" class="rm link" hidden>{P.remove}</button></legend>
+<label class="f">{P.fields.name}<input data-k="name" type="text" maxlength={P.len.name} placeholder={P.ph.name} autocomplete="off" /></label>
+<div class="g2 even"><label class="f">{P.fields.dose}<input data-k="dose" type="text" maxlength={P.len.dose} placeholder={P.ph.dose} autocomplete="off" /></label><label class="f">{P.fields.freq}<input data-k="freq" type="text" maxlength={P.len.freq} placeholder={P.ph.freq} autocomplete="off" /></label></div>
+<label class="f">{P.fields.instr}<input data-k="instr" type="text" maxlength={P.len.instr} placeholder={P.ph.instr} autocomplete="off" /></label>
+</fieldset></template>
+<p><button type="button" class="btn ghost" id="addMed">{P.add}</button></p>
+<label class="f">{f.name}<input name="name" type="text" required autocomplete="name" /></label>
+<label class="f">{f.email}<input name="email" type="email" required autocomplete="email" /></label>
+<div class="g2"><label class="f">{f.street}<input name="street" type="text" required autocomplete="address-line1" /></label><label class="f">{f.apt}<input name="apt" type="text" autocomplete="address-line2" /></label></div>
+<div class="g3"><label class="f">{f.city}<input name="city" type="text" required autocomplete="address-level2" /></label><label class="f">{f.state}<select name="state" required autocomplete="address-level1"><option value="">Select</option>{states.map(([a, n]) => <option value={a}>{n} ({a})</option>)}</select></label><label class="f">{f.zip}<input name="zip" type="text" required inputmode="numeric" pattern={zipPat} maxlength="10" autocomplete="postal-code" /></label></div>
+<p class="total">{f.total}: <strong id="ptot" aria-live="polite"></strong></p>
+<button class="btn" type="submit">{f.pay}</button>
+<div id="ppp"></div>
+</form>
+<div id="pdone" role="status" hidden></div>
+</section>
+</Base>

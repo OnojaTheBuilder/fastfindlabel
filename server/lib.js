@@ -32,7 +32,7 @@ export async function db(env) {
       env.DB.prepare('CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS partners (code TEXT PRIMARY KEY, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL)')
     ]);
-    for (const col of ['facility', 'ref']) {
+    for (const col of ['facility', 'ref', 'kind', 'meds']) {
       try { await env.DB.prepare(`ALTER TABLE orders ADD COLUMN ${col} TEXT`).run(); } catch (e) { /* already there */ }
     }
     ready = true;
@@ -93,18 +93,38 @@ export const ip = (request) => request.headers.get('cf-connecting-ip') || 'local
 export function validateOrder(b) {
   if (!b || typeof b !== 'object') return { error: 'Missing order details.' };
   const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
-  const pack = Number.parseInt(b.pack, 10);
-  if (!(pack >= 0 && pack < PACKS.length)) return { error: 'Please choose a pack.' };
-  let digits = String(b.tel ?? '').replace(/\D/g, '');
-  if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1); // +1 country code
-  if (digits.length !== 10 || /^[01]/.test(digits)) return { error: 'Please enter a 10-digit US phone number to print.' };
-  const facility = b.facility === '1' || b.facility === true;
+  const pill = b.kind === 'pill';
+  let head;
+  if (pill) {
+    // Pillbox medication labels: 1 to 20 labels, priced on the server, free shipping, no phone number.
+    const L = C.pill.len;
+    const meds = (Array.isArray(b.meds) ? b.meds : []).slice(0, C.pill.max + 1).map((m) => ({
+      name: str(m && m.name, L.name), dose: str(m && m.dose, L.dose), freq: str(m && m.freq, L.freq), instr: str(m && m.instr, L.instr)
+    })).filter((m) => m.name || m.dose || m.freq || m.instr);
+    if (!meds.length) return { error: 'Please enter at least one medication.' };
+    if (meds.length > C.pill.max) return { error: `Up to ${C.pill.max} labels per order.` };
+    if (meds.some((m) => !m.name)) return { error: 'Please enter the medication name on every label.' };
+    const tier = C.pill.price.find((t) => meds.length <= t.max);
+    head = { kind: 'pill', meds: JSON.stringify(meds), pack_q: meds.length, facility: '', shipping: 0, total: tier.p, tel: '' };
+  } else {
+    const pack = Number.parseInt(b.pack, 10);
+    if (!(pack >= 0 && pack < PACKS.length)) return { error: 'Please choose a pack.' };
+    let digits = String(b.tel ?? '').replace(/\D/g, '');
+    if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1); // +1 country code
+    if (digits.length !== 10 || /^[01]/.test(digits)) return { error: 'Please enter a 10-digit US phone number to print.' };
+    const facility = b.facility === '1' || b.facility === true;
+    head = {
+      kind: '', meds: null,
+      pack_q: PACKS[pack].q,
+      facility: facility ? str(b.facilityName, 100) : '',
+      shipping: facility || PACKS[pack].free ? 0 : SHIPPING,
+      total: PACKS[pack].p + (facility || PACKS[pack].free ? 0 : SHIPPING),
+      tel: `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
+    };
+  }
+  const facility = !!head.facility || (b.facility === '1' || b.facility === true) && !pill;
   const o = {
-    pack_q: PACKS[pack].q,
-    facility: facility ? str(b.facilityName, 100) : '',
-    shipping: facility || PACKS[pack].free ? 0 : SHIPPING,
-    total: PACKS[pack].p + (facility || PACKS[pack].free ? 0 : SHIPPING),
-    tel: `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`,
+    ...head,
     name: str(b.name, 80), email: str(b.email, 120).toLowerCase(),
     street: str(b.street, 100), apt: str(b.apt, 40), city: str(b.city, 60),
     state: str(b.state, 2).toUpperCase(), zip: (String(b.zip ?? '').trim().match(/^(\d{5})(?:-?\d{4})?$/) || [])[1] || ''

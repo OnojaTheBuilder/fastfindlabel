@@ -3,8 +3,7 @@ import Base from '../layouts/Base.astro';
 import { C } from '../data/content.js';
 const f = C.form, m = C.map;
 const telPat = String.raw`\(\d{3}\) \d{3}-\d{4}`, zipPat = String.raw`\d{5}(-?\d{4})?`;
-// US states + DC for the State drop-down (value = 2-letter code; must match server/lib.js STATES)
-const states = [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']];
+import { states } from '../data/states.js';
 const route = m.stops.map((s, i) => `${i ? 'L' : 'M'}${s.x} ${s.y}`).join(' ');
 // Structured data for Google (prices come from content.js; no ratings or reviews until real ones exist).
 const SITE = 'https://fastfindlabel.com/';
@@ -32,6 +31,7 @@ const schema = [
 <p class="trust give">{C.give}</p>
 <p class="paused" id="paused" role="status" hidden>{C.pausedNote}</p>
 <p class="fac"><button type="button" id="facToggle" class="taglink" aria-controls="of" aria-pressed="false">{C.facility.link}</button></p>
+<p class="fac"><a class="taglink" href="/pillbox/">{C.pill.link}</a></p>
 <form id="of">
 <input type="hidden" name="facility" id="facFlag" value="" />
 <p class="facnote" id="facNote" hidden>{C.facility.note}</p>

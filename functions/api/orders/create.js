@@ -13,16 +13,17 @@ export async function onRequestPost({ request, env }) {
 
     const id = newId();
     const total = order.total.toFixed(2);
+    const what = order.kind === 'pill' ? `${order.pack_q} pillbox labels` : `${order.pack_q} labels`;
     const pp = await paypal(env, '/v2/checkout/orders', {
       intent: 'CAPTURE',
       application_context: { brand_name: C.brand, shipping_preference: 'SET_PROVIDED_ADDRESS', user_action: 'PAY_NOW' },
       purchase_units: [{
         reference_id: id, custom_id: id, invoice_id: id,
-        description: `${C.brand} - ${order.pack_q} labels`,
+        description: `${C.brand} - ${what}`,
         amount: { currency_code: 'USD', value: total, breakdown: {
           item_total: { currency_code: 'USD', value: (order.total - order.shipping).toFixed(2) },
           shipping: { currency_code: 'USD', value: order.shipping.toFixed(2) } } },
-        items: [{ name: `${C.brand} - ${order.pack_q} labels`, quantity: '1', category: 'PHYSICAL_GOODS',
+        items: [{ name: `${C.brand} - ${what}`, quantity: '1', category: 'PHYSICAL_GOODS',
           unit_amount: { currency_code: 'USD', value: (order.total - order.shipping).toFixed(2) } }],
         shipping: { name: { full_name: order.name }, address: {
           address_line_1: order.facility ? `${order.facility}, ${order.street}`.slice(0, 300) : order.street, ...(order.apt ? { address_line_2: order.apt } : {}),
@@ -37,10 +38,10 @@ export async function onRequestPost({ request, env }) {
     // Credit a partner only if the code is one Bob set up.
     let ref = normRef(body.ref);
     if (ref && !(await d.prepare('SELECT 1 FROM partners WHERE code = ?').bind(ref).first())) ref = '';
-    await d.prepare(`INSERT INTO orders (id, created_at, day, status, pack_q, total, tel, name, email, street, apt, city, state, zip, paypal_order_id, site, facility, ref)
-      VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    await d.prepare(`INSERT INTO orders (id, created_at, day, status, pack_q, total, tel, name, email, street, apt, city, state, zip, paypal_order_id, site, facility, ref, kind, meds)
+      VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(id, new Date().toISOString(), today(), order.pack_q, order.total, order.tel, order.name, order.email,
-        order.street, order.apt, order.city, order.state, order.zip, pp.data.id, 'fastfindlabel', order.facility || null, ref || null).run();
+        order.street, order.apt, order.city, order.state, order.zip, pp.data.id, 'fastfindlabel', order.facility || null, ref || null, order.kind || null, order.meds || null).run();
     return json({ ok: true, id: pp.data.id });
   } catch (e) {
     console.log('create error', e && e.stack);

@@ -40,4 +40,4 @@ export async function onRequestPost({ request, env }) {
     return fail('Something went wrong while confirming your payment. If you were charged, we will email you.', 500);
   }
 }
-const pub = (o) => ({ id: o.id, q: o.pack_q, total: o.total, tel: o.tel, name: o.name });
+const pub = (o) => ({ id: o.id, q: o.pack_q, total: o.total, tel: o.tel, name: o.name, kind: o.kind || '' });

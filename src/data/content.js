@@ -47,6 +47,23 @@ export const C = {
     payError: "The payment did not go through. Nothing was charged. Please try again.",
     cancelled: "Payment cancelled. Nothing was charged."
   },
+  // Pillbox medication labels page (/pillbox/). Prices: up to 10 labels / 11 to 20 labels, free shipping.
+  pill: {
+    link: "Need pillbox medication labels? Click here",
+    title: "Pillbox Medication Labels",
+    intro: "Custom labels for your pill boxes and bottles. One label per medication, up to 20 labels, 3 lines each.",
+    price: [{ max: 10, p: 30 }, { max: 20, p: 40 }],
+    priceNote: "$30 for up to 10 labels. $40 for 11 to 20 labels. Free shipping.",
+    max: 20,
+    len: { name: 24, dose: 10, freq: 14, instr: 24 },
+    fields: { name: "Medication", dose: "Dosage (mg)", freq: "How often", instr: "Instructions" },
+    ph: { name: "e.g. Lisinopril", dose: "e.g. 20mg", freq: "e.g. Daily", instr: "e.g. With food" },
+    lab: "Label {n}", add: "+ Add another label", remove: "Remove",
+    count: "{n} label(s): ${total}, free shipping",
+    privacy: "Your privacy is guaranteed! The medication details you enter are used only to print your labels. We never share them.",
+    back: "Back to phone labels",
+    thanks: "Thank you, {name}! Your order for {q} pillbox labels is paid. Total: ${total}. PayPal will email your receipt."
+  },
   // The map that opens from the tagline. x and y are positions on a 300 x 180 map.
   map: {
     title: "Your Phone's way Home",
@@ -67,7 +84,7 @@ export const C = {
   policyNote: "Last updated November 2026.",
   policies: [
     { t: "Shipping", body: [
-      "We ship to US addresses only. Shipping is $3 per order. The 12 and 20 label packs ship free.",
+      "We ship to US addresses only. Shipping is $3 per order. The 12 and 20 label packs and pillbox labels ship free.",
       "Labels are mailed by US Mail. Please allow 5 to 7 days for delivery."
     ] },
     { t: "Returns and refunds", body: [
@@ -78,6 +95,7 @@ export const C = {
       "We collect only what we need to make and mail your order: your name, email, shipping address and the phone number to print.",
       "PayPal handles your payment. We never see your card details.",
       "We use your details only to make, ship and answer questions about your order. We never sell them. Your name, email and address go only to PayPal (to take payment) and the postal service (to deliver). The phone number you give us is never shared.",
+      "For pillbox labels, the medication details you enter are used only to print your labels. They are never shared, not even with PayPal.",
       "We don't use advertising or tracking cookies. PayPal may use cookies when you pay.",
       `To see or delete your details, email ${EMAIL}.`
     ] },
