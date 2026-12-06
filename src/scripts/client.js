@@ -112,7 +112,9 @@ if (pf) {
       row.querySelector('[data-k=name]').required = true;
     });
     addBtn.hidden = r.length >= P.max;
-    tot.textContent = fill(P.count, { n: r.length, total: price(r.length) });
+    tot.textContent = `$${price(r.length)}`;
+    $('#pcount').textContent = fill(P.count, { n: r.length });
+    $('#pleft').textContent = r.length < P.max ? fill(P.left, { n: P.max - r.length }) : '';
   };
   const add = (focus) => {
     if (rows().length >= P.max) return;

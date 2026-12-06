@@ -50,18 +50,27 @@ export const C = {
   // Pillbox medication labels page (/pillbox/). Prices: up to 10 labels / 11 to 20 labels, free shipping.
   pill: {
     link: "Need pillbox medication labels? Click here",
+    eyebrow: "New from Fast Find Label",
     title: "Pillbox Medication Labels",
-    intro: "Custom labels for your pill boxes and bottles. One label per medication, up to 20 labels, 3 lines each.",
+    intro: "Clear, printed labels for your pill boxes and bottles. One label for each medication, with the name, dosage, how often and instructions.",
     price: [{ max: 10, p: 30 }, { max: 20, p: 40 }],
-    priceNote: "$30 for up to 10 labels. $40 for 11 to 20 labels. Free shipping.",
+    tiers: ["Up to 10 labels", "11 to 20 labels"],
+    free: "Free shipping",
     max: 20,
-    len: { name: 24, dose: 10, freq: 14, instr: 24 },
-    fields: { name: "Medication", dose: "Dosage (mg)", freq: "How often", instr: "Instructions" },
-    ph: { name: "e.g. Lisinopril", dose: "e.g. 20mg", freq: "e.g. Daily", instr: "e.g. With food" },
+    // Line lengths keep each line on one row of the printed label.
+    len: { name: 24, dose: 12, freq: 16, instr: 28 },
+    // How each line starts on the printed label (Bob's format). Admin "Copy label text" uses the same words.
+    prefix: { name: "medn/drug:", dose: "dosage:", freq: "frequency:", instr: "instrns:" },
+    fields: { name: "Medication / drug", dose: "Dosage", freq: "Frequency", instr: "Instructions" },
+    ph: { name: "e.g. Lisinopril", dose: "e.g. 50 mg", freq: "e.g. 1x daily", instr: "e.g. take early am with food" },
+    sample: { src: "/images/pill-sample.png", alt: "Example pillbox label: medn/drug: xyz drug, dosage: 50 mg, frequency: 1x daily, instrns: take early am with food", w: 511, h: 173, cap: "Example label. Yours will show the details you type below." },
+    steps: ["Type each medication below", "Pay securely with PayPal", "Your labels are printed and mailed to you"],
+    formTitle: "Your labels",
     lab: "Label {n}", add: "+ Add another label", remove: "Remove",
-    count: "{n} label(s): ${total}, free shipping",
+    count: "{n} label(s)", left: "{n} more can be added",
     privacy: "Your privacy is guaranteed! The medication details you enter are used only to print your labels. We never share them.",
-    back: "Back to phone labels",
+    shipTitle: "Where should we mail them?",
+    back: "← Back to phone labels",
     thanks: "Thank you, {name}! Your order for {q} pillbox labels is paid. Total: ${total}. PayPal will email your receipt."
   },
   // The map that opens from the tagline. x and y are positions on a 300 x 180 map.

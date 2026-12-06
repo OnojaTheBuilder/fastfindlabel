@@ -66,9 +66,9 @@
         <div class="row" style="margin-top:.6rem">${actions(o)}</div>
       </article>`).join('');
   }
-  // Pillbox orders: one label per medication, 3 lines each (name / dosage + how often / instructions).
+  // Pillbox orders: one label per medication, 4 lines in Bob's format (same words as C.pill.prefix in content.js).
   const meds = (o) => { try { return JSON.parse(o.meds || '[]'); } catch { return []; } };
-  const pillLines = (m) => [m.name, [m.dose, m.freq].filter(Boolean).join('   '), m.instr];
+  const pillLines = (m) => [`medn/drug: ${m.name}`, `dosage: ${m.dose || ''}`, `frequency: ${m.freq || ''}`, `instrns: ${m.instr || ''}`];
   const pillText = (o) => meds(o).map((m) => pillLines(m).join('\n')).join('\n\n');
   const pillBlock = (o) => `<ol class="meds">${meds(o).map((m) => `<li>${pillLines(m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</li>`).join('')}</ol>
         <p><button type="button" class="small ghost" data-copymeds>Copy label text</button></p>`;

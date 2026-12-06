@@ -71,3 +71,33 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .btn.ghost{background:#fff;color:var(--ink);font-size:1rem;padding:.7rem 1.3rem}
 .btn.ghost:hover{background:var(--sun)}
 .rm{font:600 .95rem 'Figtree',system-ui,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:.2rem}
+/* Pillbox page: premium layout */
+.pill{max-width:40rem;margin:0 auto}
+.pback{margin:0 0 1.4rem}.pback a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:.2em}
+.phero{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:1.6rem 1.4rem;box-shadow:0 10px 30px rgba(19,41,75,.10);position:relative;overflow:hidden}
+.phero::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0%,transparent 70%);opacity:.45;pointer-events:none}
+.eyebrow{margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#166534}
+.phero h1{font-size:clamp(2rem,8vw,2.8rem);margin:0 0 .7rem}
+.plead{margin:0 0 1.2rem;font-size:1.1rem;max-width:32rem}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tier{display:grid;gap:.1rem;padding:.9rem 1rem;border-radius:16px;background:var(--bg);border:1.5px solid rgba(19,41,75,.18)}
+.tier span{font-size:.95rem;font-weight:600}.tier strong{font:900 2.1rem/1 'Fraunces',Georgia,serif}
+.tier:last-child{background:var(--sun);border-color:var(--ink)}
+.pfree{margin:1rem 0 0;font-size:.95rem;font-weight:600}.pfree span{color:#166534;font-weight:900}
+.psample{margin:1.6rem 0 0;display:grid;justify-items:center;gap:.5rem}
+.psample img{width:min(24rem,100%);height:auto;background:#fff;border-radius:12px;padding:.5rem;border:1px solid #c9cfc2;box-shadow:0 6px 18px rgba(19,41,75,.14);transform:rotate(-1.2deg)}
+.psample figcaption{font-size:.9rem;color:var(--ink);text-align:center}
+.psteps{list-style:none;counter-reset:s;margin:1.8rem 0 1.4rem;padding:0;display:grid;gap:.6rem}
+.psteps li{counter-increment:s;display:flex;align-items:center;gap:.8rem;font-weight:600}
+.psteps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ink);color:#fff;font:800 1rem 'Fraunces',Georgia,serif}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}.phead h2{font-size:1.8rem}
+.pleft{font-size:.9rem;color:var(--ink);opacity:.75}
+.pill .med{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:1rem 1.1rem 1.1rem;box-shadow:0 4px 14px rgba(19,41,75,.08)}
+.pill .med legend{display:flex;justify-content:space-between;align-items:center;width:100%;float:left;margin:0 0 .5rem}
+.pill .medn{display:inline-flex;align-items:center;gap:.5rem;font-size:1.15rem}
+.pill .medn::before{content:"💊";font-size:1rem}
+.padd{justify-self:stretch;font:700 1.05rem 'Figtree',system-ui,sans-serif;padding:1rem;border-radius:18px;border:2px dashed var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.padd:hover{background:#fff;border-style:solid}
+.pship{font-size:1.8rem;margin-top:1rem}
+.psum{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1rem 1rem;padding:1rem 1.2rem;border-radius:18px;background:var(--ink);color:#fff}
+.psum strong{font:900 2rem/1 'Fraunces',Georgia,serif;grid-row:span 2}.psum span{font-weight:700}.psum small{opacity:.85}
