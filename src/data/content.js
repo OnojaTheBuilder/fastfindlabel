@@ -52,7 +52,7 @@ export const C = {
     link: "Need pillbox medication labels? Click here",
     eyebrow: "New from Fast Find Label",
     title: "Pillbox Medication Labels",
-    intro: "Clear, printed labels for your pill boxes and bottles. One label for each medication, with the name, dosage, how often and instructions.",
+    intro: "Clear, printed labels for your pill box. One label for each medication, with the name, dosage, how often and instructions.",
     price: [{ max: 10, p: 30 }, { max: 20, p: 40 }],
     tiers: ["Up to 10 labels", "11 to 20 labels"],
     free: "Free shipping",
