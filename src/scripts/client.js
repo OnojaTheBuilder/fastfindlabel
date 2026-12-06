@@ -97,6 +97,36 @@ if (f) {
   });
 }
 
+// Home page hook: Christmas strip, rotating lines, findable question, gift switch, tiles, sticky button.
+const hero = $('.hero');
+if (hero) {
+  const xmas = $('#xmas');
+  if (xmas && (!xmas.dataset.until || new Date() > new Date(`${xmas.dataset.until}T23:59:59`))) xmas.hidden = true;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rot = $('#rot');
+  if (rot && !still) {
+    const lines = JSON.parse(rot.dataset.lines || '[]'); let i = 0;
+    setInterval(() => { rot.classList.add('out'); setTimeout(() => { i = (i + 1) % lines.length; rot.textContent = lines[i]; rot.classList.remove('out'); }, 350); }, 3200);
+  }
+  const go = () => $('#order').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  hero.querySelector('[data-ans=yes]').addEventListener('click', () => { $('#qmsg').hidden = false; setTimeout(go, 1400); });
+  const giftT = $('#giftT'), q = $('#hq'), cta = $('#cta'), sticky = $('#stickyCta');
+  giftT.addEventListener('change', () => {
+    const g = giftT.checked;
+    q.textContent = g ? q.dataset.gift : q.dataset.plain;
+    cta.textContent = sticky.textContent = g ? cta.dataset.gift : cta.dataset.plain;
+    $('#giftLine').hidden = !g;
+  });
+  const tf = hero.querySelector('[data-tilefac]');
+  if (tf) tf.addEventListener('click', () => { const b = $('#facToggle'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); go(); });
+  if ('IntersectionObserver' in window && sticky) {
+    let heroIn = true, orderIn = false;
+    const upd = () => { sticky.hidden = heroIn || orderIn; };
+    new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; upd(); }).observe(cta);
+    new IntersectionObserver(([e]) => { orderIn = e.isIntersecting; upd(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#order'));
+  }
+}
+
 // Pillbox medication labels (/pillbox/): 1 to 20 labels, 3 lines each, free shipping.
 const pf = $('#pf');
 if (pf) {

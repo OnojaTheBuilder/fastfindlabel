@@ -5,6 +5,26 @@ export const C = {
   tagline: "Your Phone's way Home",
   // Search result description (keep under about 155 characters).
   seoDescription: "Phone return labels with the number of someone you trust, so whoever finds your lost phone has a number to call. Waterproof, no app. From $10, USA.",
+  // Top of the home page (the "hook"). Seal and Christmas date need Bob's OK before going live.
+  hero: {
+    xmas: "🎄 Order by Dec [date] for Christmas delivery",
+    xmasUntil: "2026-12-25",
+    seal: "Made by Bob, 85 · Bellefontaine, Ohio",
+    rotate: ["🔒 Locked phone? Still returnable.", "🔋 Dead battery? Still returnable.", "📵 No app, no signal, no setup.", "🎁 The stocking stuffer that brings phones home."],
+    q: "Is your phone findable?", qGift: "Is Mom's or Dad's phone findable?",
+    no: "Not yet", yes: "Yes",
+    yesMsg: "Great! What about Mom's or Dad's? 😊",
+    cta: "Get My Labels – from $10", ctaGift: "Get Labels for Mom & Dad – from $10",
+    anchor: "2 labels for $10, less than most phone cases.",
+    trust: ["✓ Free reprint if anything's wrong", "✓ Your number is never shared", "💚 $1 to children's cancer research"],
+    gift: "Buying for someone else?",
+    giftLine: "Put YOUR number on their phone, so if they ever lose it, the finder calls you.",
+    tiles: [
+      { icon: "📱", t: "Phone labels", href: "#order" },
+      { icon: "💊", t: "Pillbox labels", href: "/pillbox/" },
+      { icon: "🏥", t: "Nursing homes", fac: true }
+    ]
+  },
   intro: [
     "An adhesive label with the phone number of someone you trust, a relative or close friend, <strong>NOT</strong> the number of the lost phone.",
     "The label can be placed on the back of your phone or on the phone case. It is thermal printed, smear proof and waterproof.",

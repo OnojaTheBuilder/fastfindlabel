@@ -101,3 +101,35 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .pship{font-size:1.8rem;margin-top:1rem}
 .psum{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1rem 1rem;padding:1rem 1.2rem;border-radius:18px;background:var(--ink);color:#fff}
 .psum strong{font:900 2rem/1 'Fraunces',Georgia,serif;grid-row:span 2}.psum span{font-weight:700}.psum small{opacity:.85}
+/* Home hook header */
+.xmas{margin:0 0 1rem;padding:.55rem 1rem;border-radius:99px;background:var(--sun);border:2px solid var(--ink);font-weight:800;text-align:center;font-size:1rem}
+.hero{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:center}
+.hero>*:not(.hcopy):not(.hphone){grid-column:1/-1}
+.seal{display:inline-block;margin:0 0 .7rem;padding:.3rem .8rem;border-radius:99px;background:#fff;border:2px solid var(--ink);font-size:.85rem;font-weight:800;box-shadow:3px 3px 0 var(--mint)}
+.rot{margin:.8rem 0 0;min-height:1.7em;font-weight:700;font-size:1.1rem}
+#rot{display:inline-block;transition:opacity .35s,transform .35s}#rot.out{opacity:0;transform:translateY(-6px)}
+.hphone svg{display:block;width:clamp(92px,27vw,190px);height:auto;overflow:visible}
+.ringwrap{transform-origin:100px 165px;animation:ring 4s ease-in-out infinite}
+.waves{opacity:0;animation:waves 4s ease-in-out infinite}
+@keyframes ring{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-6deg)}78%{transform:rotate(6deg)}82%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}90%{transform:rotate(0)}}
+@keyframes waves{0%,70%{opacity:0}75%,88%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ringwrap,.waves{animation:none}}
+.hq{margin-top:1.4rem;padding:1.1rem 1.2rem;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--sun)}
+.q{margin:0 0 .8rem;font:900 clamp(1.5rem,6vw,2rem)/1.1 'Fraunces',Georgia,serif}
+.qbtns{display:flex;gap:.7rem;flex-wrap:wrap}.qbtns .btn{text-decoration:none;text-align:center;min-width:8rem}
+.btn.ghost2{background:#fff;color:var(--ink)}.btn.ghost2:hover{background:var(--mint)}
+.qmsg{margin:.8rem 0 0;font-weight:700}
+.giftline{margin:1rem 0 0;padding:.8rem 1rem;border-radius:14px;background:var(--mint);font-weight:700}
+.hcta{display:grid;gap:.4rem;margin-top:1.3rem;justify-items:start}
+.cta{display:inline-block;font:900 clamp(1.15rem,4.5vw,1.4rem) 'Fraunces',Georgia,serif;padding:1rem 1.8rem;border-radius:99px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.anchor{font-size:.95rem;font-weight:600}
+.htrust{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.92rem;font-weight:700}
+.gift{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;font-weight:700;cursor:pointer;justify-self:start}
+.gift input{width:1.3rem;height:1.3rem;accent-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.4rem}
+.tile{display:grid;justify-items:center;gap:.3rem;padding:.9rem .4rem;border-radius:16px;background:#fff;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font:inherit;font-size:1.8rem;cursor:pointer;line-height:1}
+.tile span{font-size:.92rem;font-weight:800;line-height:1.2;text-align:center}
+.tile:hover{background:var(--sun)}
+.stickycta{position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:20;text-align:center;font:900 1.15rem 'Fraunces',Georgia,serif;padding:.95rem 1rem;border-radius:99px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);text-decoration:none;box-shadow:0 6px 20px rgba(19,41,75,.25)}
+@media (min-width:700px){.stickycta{display:none!important}}

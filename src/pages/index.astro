@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { C } from '../data/content.js';
-const f = C.form, m = C.map;
+const f = C.form, m = C.map, h = C.hero;
 const telPat = String.raw`\(\d{3}\) \d{3}-\d{4}`, zipPat = String.raw`\d{5}(-?\d{4})?`;
 import { states } from '../data/states.js';
 const route = m.stops.map((s, i) => `${i ? 'L' : 'M'}${s.x} ${s.y}`).join(' ');
@@ -21,7 +21,35 @@ const schema = [
 ];
 ---
 <Base schema={schema}>
-<header><h1>{C.brand}</h1><p class="tag"><button type="button" id="mapOpen" class="taglink" aria-haspopup="dialog">{C.tagline}</button></p></header>
+<p class="xmas" id="xmas" data-until={h.xmasUntil}>{h.xmas}</p>
+<header class="hero">
+<div class="hcopy">
+<p class="seal">{h.seal}</p>
+<h1>{C.brand}</h1>
+<p class="tag"><button type="button" id="mapOpen" class="taglink" aria-haspopup="dialog">{C.tagline}</button></p>
+<p class="rot"><span id="rot" data-lines={JSON.stringify(h.rotate)}>{h.rotate[0]}</span></p>
+</div>
+<div class="hphone" aria-hidden="true"><svg viewBox="0 0 200 330" width="200" height="330">
+<g class="ringwrap"><rect x="22" y="12" width="156" height="306" rx="30" fill="#13294B"/><rect x="30" y="20" width="140" height="290" rx="24" fill="#1d3a66"/>
+<rect x="44" y="34" width="54" height="58" rx="16" fill="#0e1f3a"/><circle cx="62" cy="52" r="10" fill="#33507f"/><circle cx="81" cy="74" r="10" fill="#33507f"/>
+<g transform="rotate(-3 100 222)"><rect x="34" y="196" width="132" height="52" rx="6" fill="#fff"/>
+<text x="41" y="214" textLength="118" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#111">if found, call 555-555-5555</text>
+<text x="41" y="228" textLength="104" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#111">info@fastfindlabel.com</text>
+<text x="41" y="241" textLength="112" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#111">© 2026 RFR FastFindLabel</text></g></g>
+<g class="waves" fill="none" stroke="#FFD84D" stroke-width="6" stroke-linecap="round"><path d="M182 40 q14 18 0 36"/><path d="M192 28 q24 30 0 60"/><path d="M18 40 q-14 18 0 36"/><path d="M8 28 q-24 30 0 60"/></g>
+</svg></div>
+<div class="hq">
+<p class="q" id="hq" data-gift={h.qGift} data-plain={h.q}>{h.q}</p>
+<div class="qbtns"><a href="#order" class="btn" data-ans="no">{h.no}</a><button type="button" class="btn ghost2" data-ans="yes">{h.yes}</button></div>
+<p class="qmsg" id="qmsg" role="status" hidden>{h.yesMsg}</p>
+</div>
+<p class="giftline" id="giftLine" hidden>{h.giftLine}</p>
+<div class="hcta"><a href="#order" class="cta" id="cta" data-gift={h.ctaGift} data-plain={h.cta}>{h.cta}</a><span class="anchor">{h.anchor}</span></div>
+<ul class="htrust">{h.trust.map((t) => <li>{t}</li>)}</ul>
+<label class="gift"><input type="checkbox" id="giftT" /> {h.gift}</label>
+<nav class="tiles" aria-label="Label types">{h.tiles.map((t) => t.fac ? <button type="button" class="tile" data-tilefac>{t.icon}<span>{t.t}</span></button> : <a class="tile" href={t.href}>{t.icon}<span>{t.t}</span></a>)}</nav>
+</header>
+<a class="stickycta" id="stickyCta" href="#order" hidden>{h.cta}</a>
 <section class="what">{C.intro.map((t) => <p set:html={t} />)}<p class="trust give">{C.give}</p></section>
 <section class="pics">{C.images.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} decoding="async" />)}</section>
 <section id="order" class="get">
