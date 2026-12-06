@@ -58,14 +58,20 @@
     if (!data.orders.length) { L.innerHTML = `<p class="empty">${filter === 'unprinted' ? 'All caught up. No orders waiting to print.' : 'No orders here yet.'}</p>`; return; }
     L.innerHTML = data.orders.map((o) => `
       <article class="order${o.status === 'check' ? ' check' : ''}" data-id="${esc(o.id)}">
-        <div class="row spread"><span><span class="pack">${o.pack_q} labels</span>${o.facility ? ' <span class="fac">Care facility</span>' : ''}${o.ref ? ` <span class="ref">via ${esc(o.ref)}</span>` : ''}</span><span class="status">${esc(label(o.status))}</span></div>
-        <div class="tel">${esc(o.tel)}</div>
+        <div class="row spread"><span><span class="pack">${o.pack_q} ${o.kind === 'pill' ? 'pillbox labels' : 'labels'}</span>${o.kind === 'pill' ? ' <span class="fac">Pillbox</span>' : ''}${o.facility ? ' <span class="fac">Care facility</span>' : ''}${o.ref ? ` <span class="ref">via ${esc(o.ref)}</span>` : ''}</span><span class="status">${esc(label(o.status))}</span></div>
+        ${o.kind === 'pill' ? pillBlock(o) : `<div class="tel">${esc(o.tel)}</div>`}
         ${o.status === 'check' ? '<p class="warn">PayPal flagged this payment (amount mismatch or still pending). Check it in PayPal before shipping.</p>' : ''}
         <div class="addr"><strong>${esc(o.name)}</strong><br>${o.facility ? `${esc(o.facility)}<br>` : ''}${esc([o.street, o.apt].filter(Boolean).join(' '))}<br>${esc(o.city)} ${esc(o.state)} ${esc(o.zip)}</div>
         <div class="meta">${esc(o.email)} · ${money(o.total)} · ${when(o.paid_at || o.created_at)} · ${esc(o.id)}</div>
         <div class="row" style="margin-top:.6rem">${actions(o)}</div>
       </article>`).join('');
   }
+  // Pillbox orders: one label per medication, 4 lines in Bob's format (same words as C.pill.prefix in content.js).
+  const meds = (o) => { try { return JSON.parse(o.meds || '[]'); } catch { return []; } };
+  const pillLines = (m) => [`medn/drug: ${m.name}`, `dosage: ${m.dose || ''}`, `frequency: ${m.freq || ''}`, `instrns: ${m.instr || ''}`];
+  const pillText = (o) => meds(o).map((m) => pillLines(m).join('\n')).join('\n\n');
+  const pillBlock = (o) => `<ol class="meds">${meds(o).map((m) => `<li>${pillLines(m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</li>`).join('')}</ol>
+        <p><button type="button" class="small ghost" data-copymeds>Copy label text</button></p>`;
   const label = (s) => ({ paid: 'Not printed', printed: 'Printed', shipped: 'Shipped', check: 'Check payment', refunded: 'Refunded' })[s] || s;
   function actions(o) {
     const b = (st, t, cls = 'small') => `<button type="button" class="${cls}" data-set="${st}">${t}</button>`;
@@ -114,6 +120,12 @@
     filter = b.dataset.f; cancelBatch(); load().catch(() => {});
   });
   $('#list').addEventListener('click', async (e) => {
+    const c = e.target.closest('button[data-copymeds]');
+    if (c) {
+      const o = data.orders.find((x) => x.id === c.closest('.order').dataset.id);
+      try { await navigator.clipboard.writeText(pillText(o)); c.textContent = 'Copied!'; } catch { msg('Could not copy. Select the text and copy it by hand.'); }
+      return;
+    }
     const b = e.target.closest('button[data-set]'); if (!b) return;
     b.disabled = true;
     try { await setStatus([b.closest('.order').dataset.id], b.dataset.set); } catch (err) { msg(err.message); b.disabled = false; }
