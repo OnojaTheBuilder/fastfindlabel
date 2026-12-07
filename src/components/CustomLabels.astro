@@ -1,0 +1,61 @@
+---
+// One order page for custom labels (pillbox, general). Text and prices come from C[kind] and C.custom in content.js.
+import { C } from '../data/content.js';
+import { states } from '../data/states.js';
+const { kind } = Astro.props;
+const K = C[kind], U = C.custom, f = C.form;
+const zipPat = String.raw`\d{5}(-?\d{4})?`;
+---
+<div class="pill">
+<p class="pback"><a href="/">{U.back}</a></p>
+
+<section class="phero">
+<p class="eyebrow">{K.eyebrow}</p>
+<h1>{K.title}</h1>
+<p class="plead">{K.intro}</p>
+<div class="tiers">{K.tiles.map(([a, b]) => <div class="tier"><span>{a}</span><strong>{b}</strong></div>)}</div>
+<p class="pfree"><span aria-hidden="true">✓</span> {U.free} · USA only · {C.delivery}</p>
+</section>
+
+{K.sample && <figure class="psample">
+<img src={K.sample.src} alt={K.sample.alt} width={K.sample.w} height={K.sample.h} decoding="async" />
+<figcaption>{K.sample.cap}</figcaption>
+</figure>}
+
+<ol class="psteps">{K.steps.map((s) => <li>{s}</li>)}</ol>
+
+<p class="trust">{K.privacy}</p>
+<p class="trust give">{C.give}</p>
+<p class="paused" id="paused" role="status" hidden>{C.pausedNote}</p>
+
+<form id="pf" data-kind={kind}>
+<div class="phead"><h2>{U.formTitle}</h2><span id="pleft" class="pleft"></span></div>
+<div id="meds"></div>
+<template id="medTpl"><fieldset class="med">
+<legend><span class="medn"></span><button type="button" class="rm" hidden>{U.remove}</button></legend>
+{(() => {
+  const out = [];
+  for (let i = 0; i < K.fields.length; i++) {
+    const a = K.fields[i], b = K.fields[i + 1];
+    const one = (x) => <label class="f">{x.label}<input data-k={x.k} type="text" maxlength={x.len} placeholder={x.ph} autocomplete="off" data-req={x.req ? '1' : undefined} /></label>;
+    if (a.half && b && b.half) { out.push(<div class="g2 even">{one(a)}{one(b)}</div>); i++; } else out.push(one(a));
+  }
+  return out;
+})()}
+<div class="qty"><span>{U.copies}</span><div class="qbox"><button type="button" class="qm" aria-label="Fewer">−</button><input data-q type="number" inputmode="numeric" min="1" max={K.copiesMax} value="1" aria-label={U.copies} /><button type="button" class="qp" aria-label="More">+</button></div></div>
+</fieldset></template>
+<button type="button" class="padd" id="addMed">{U.add}</button>
+
+<h2 class="pship">{U.shipTitle}</h2>
+<label class="f">{f.name}<input name="name" type="text" required autocomplete="name" /></label>
+<label class="f">{f.email}<input name="email" type="email" required autocomplete="email" /></label>
+<div class="g2"><label class="f">{f.street}<input name="street" type="text" required autocomplete="address-line1" /></label><label class="f">{f.apt}<input name="apt" type="text" autocomplete="address-line2" /></label></div>
+<div class="g3"><label class="f">{f.city}<input name="city" type="text" required autocomplete="address-level2" /></label><label class="f">{f.state}<select name="state" required autocomplete="address-level1"><option value="">Select</option>{states.map(([a, n]) => <option value={a}>{n} ({a})</option>)}</select></label><label class="f">{f.zip}<input name="zip" type="text" required inputmode="numeric" pattern={zipPat} maxlength="10" autocomplete="postal-code" /></label></div>
+
+<p class="pshort" id="pshort" role="status" hidden></p>
+<div class="psum" aria-live="polite"><span id="pcount"></span><strong id="ptot"></strong><small>{U.free}</small></div>
+<button class="btn" type="submit">{f.pay}</button>
+<div id="ppp"></div>
+</form>
+<div id="pdone" role="status" hidden></div>
+</div>

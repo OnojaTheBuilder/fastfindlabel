@@ -101,3 +101,11 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .pship{font-size:1.8rem;margin-top:1rem}
 .psum{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1rem 1rem;padding:1rem 1.2rem;border-radius:18px;background:var(--ink);color:#fff}
 .psum strong{font:900 2rem/1 'Fraunces',Georgia,serif;grid-row:span 2}.psum span{font-weight:700}.psum small{opacity:.85}
+/* Custom labels: copies stepper and minimum note */
+.qty{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.3rem;padding-top:.7rem;border-top:1.5px dashed rgba(19,41,75,.25);font-weight:700}
+.qbox{display:flex;align-items:center;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.qbox button{width:2.6rem;height:2.6rem;border:0;background:var(--bg);color:var(--ink);font:800 1.4rem/1 'Figtree',system-ui,sans-serif;cursor:pointer}
+.qbox button:hover{background:var(--sun)}
+.qbox input{width:3.2rem;height:2.6rem;border:0;text-align:center;font:800 1.15rem 'Figtree',system-ui,sans-serif;color:var(--ink);-moz-appearance:textfield}
+.qbox input::-webkit-outer-spin-button,.qbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pshort{margin:0;padding:.8rem 1rem;border-radius:14px;background:#fff4c2;border:2px solid var(--ink);font-weight:700}

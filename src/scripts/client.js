@@ -97,49 +97,62 @@ if (f) {
   });
 }
 
-// Pillbox medication labels (/pillbox/): 1 to 20 labels, 3 lines each, free shipping.
+// Custom label pages (/pillbox/, /labels/): several different labels, each with copies. $ per label, minimum, free shipping.
 const pf = $('#pf');
 if (pf) {
-  const P = C.pill, list = $('#meds'), tpl = $('#medTpl'), addBtn = $('#addMed'), tot = $('#ptot'), done = $('#pdone'), btn = pf.querySelector('button[type=submit]');
+  const kind = pf.dataset.kind, K = C[kind], U = C.custom;
+  const list = $('#meds'), tpl = $('#medTpl'), addBtn = $('#addMed'), tot = $('#ptot'), done = $('#pdone'), short = $('#pshort'), btn = pf.querySelector('button[type=submit]');
   const say = sayIn(done);
   const rows = () => [...list.querySelectorAll('.med')];
-  const price = (n) => (P.price.find((t) => n <= t.max) || P.price[P.price.length - 1]).p;
-  const renumber = () => {
-    const r = rows();
+  const qtyOf = (row) => { const v = Number.parseInt(row.querySelector('[data-q]').value, 10); return v >= 1 ? Math.min(v, K.copiesMax) : 1; };
+  const count = () => rows().reduce((n, r) => n + qtyOf(r), 0);
+  const update = () => {
+    const r = rows(), n = count();
     r.forEach((row, i) => {
-      row.querySelector('.medn').textContent = fill(P.lab, { n: i + 1 });
+      row.querySelector('.medn').textContent = fill(U.lab, { n: i + 1 });
       row.querySelector('.rm').hidden = r.length === 1;
-      row.querySelector('[data-k=name]').required = true;
+      row.querySelectorAll('[data-req]').forEach((x) => { x.required = true; });
     });
-    addBtn.hidden = r.length >= P.max;
-    tot.textContent = `$${price(r.length)}`;
-    $('#pcount').textContent = fill(P.count, { n: r.length });
-    $('#pleft').textContent = r.length < P.max ? fill(P.left, { n: P.max - r.length }) : '';
+    addBtn.hidden = r.length >= K.max;
+    tot.textContent = `$${n * K.each}`;
+    $('#pcount').textContent = fill(U.count, { n });
+    $('#pleft').textContent = r.length < K.max ? fill(U.left, { n: K.max - r.length }) : '';
+    short.hidden = n >= K.min;
+    short.textContent = n < K.min ? fill(U.short, { min: K.min, n: K.min - n }) : '';
   };
   const add = (focus) => {
-    if (rows().length >= P.max) return;
+    if (rows().length >= K.max) return;
     const row = tpl.content.firstElementChild.cloneNode(true);
-    list.append(row); renumber();
+    list.append(row); update();
     if (focus) row.querySelector('input').focus();
   };
   addBtn.addEventListener('click', () => add(true));
   list.addEventListener('click', (e) => {
+    const step = e.target.closest('.qm, .qp');
+    if (step) {
+      const q = step.closest('.qbox').querySelector('[data-q]');
+      q.value = Math.max(1, Math.min(K.copiesMax, qtyOf(step.closest('.med')) + (step.classList.contains('qp') ? 1 : -1)));
+      return update();
+    }
     const b = e.target.closest('.rm'); if (!b) return;
     const row = b.closest('.med'), next = row.nextElementSibling || row.previousElementSibling;
-    row.remove(); renumber();
+    row.remove(); update();
     if (next) next.querySelector('input').focus();
   });
+  list.addEventListener('input', (e) => { if (e.target.matches('[data-q]')) update(); });
+  list.addEventListener('change', (e) => { if (e.target.matches('[data-q]')) { e.target.value = qtyOf(e.target.closest('.med')); update(); } });
   add(false);
-  const meds = () => rows().map((r) => Object.fromEntries([...r.querySelectorAll('input[data-k]')].map((i) => [i.dataset.k, i.value])));
-  const body = () => ({ ...Object.fromEntries(new FormData(pf)), kind: 'pill', meds: meds(), ref });
+  const items = () => rows().map((r) => ({ ...Object.fromEntries([...r.querySelectorAll('input[data-k]')].map((i) => [i.dataset.k, i.value])), qty: qtyOf(r) }));
+  const body = () => ({ ...Object.fromEntries(new FormData(pf)), kind, items: items(), ref });
   const paused = $('#paused');
   const status = shopStatus().then((s) => { if (paused) paused.hidden = !!s.open; return s; });
   pf.addEventListener('submit', async (e) => {
     e.preventDefault();
     done.hidden = true; done.textContent = '';
+    if (count() < K.min) { short.hidden = false; short.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const s = await status;
     if (!s.open || !s.clientId) return say(fill(C.form.notOpen, { email: C.email }));
-    if (!$('#ppp').hasChildNodes()) checkout(pf, btn, '#ppp', body, say, (o) => { pf.hidden = true; say(fill(P.thanks, { name: o.name, q: o.q, total: o.total })); })(s);
+    if (!$('#ppp').hasChildNodes()) checkout(pf, btn, '#ppp', body, say, (o) => { pf.hidden = true; say(fill(U.thanks, { name: o.name, q: o.q, total: o.total, what: K.what })); })(s);
   });
 }
 
