@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
 
     const id = newId();
     const total = order.total.toFixed(2);
-    const what = order.kind === 'pill' ? `${order.pack_q} pillbox labels` : `${order.pack_q} labels`;
+    const what = C[order.kind] ? `${order.pack_q} ${C[order.kind].what}` : `${order.pack_q} labels`;
     const pp = await paypal(env, '/v2/checkout/orders', {
       intent: 'CAPTURE',
       application_context: { brand_name: C.brand, shipping_preference: 'SET_PROVIDED_ADDRESS', user_action: 'PAY_NOW' },

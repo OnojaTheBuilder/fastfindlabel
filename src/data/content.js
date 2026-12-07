@@ -48,30 +48,56 @@ export const C = {
     cancelled: "Payment cancelled. Nothing was charged."
   },
   // Pillbox medication labels page (/pillbox/). Prices: up to 10 labels / 11 to 20 labels, free shipping.
+  // Custom label pages share one order system. each = price per label, min = fewest labels per order,
+  // max = most different labels, copiesMax = most copies of one label. Free shipping.
   pill: {
+    path: "/pillbox/",
     link: "Need pillbox medication labels? Click here",
     eyebrow: "New from Fast Find Label",
     title: "Pillbox Medication Labels",
+    tag: "Pillbox", what: "pillbox labels",
     intro: "Clear, printed labels for your pill box. One label for each medication, with the name, dosage, how often and instructions.",
-    price: [{ max: 10, p: 30 }, { max: 20, p: 40 }],
-    tiers: ["Up to 10 labels", "11 to 20 labels"],
-    free: "Free shipping",
-    max: 20,
-    // Line lengths keep each line on one row of the printed label.
-    len: { name: 24, dose: 12, freq: 16, instr: 28 },
-    // How each line starts on the printed label (Bob's format). Admin "Copy label text" uses the same words.
-    prefix: { name: "medn/drug:", dose: "dosage:", freq: "frequency:", instr: "instrns:" },
-    fields: { name: "Medication / drug", dose: "Dosage", freq: "Frequency", instr: "Instructions" },
-    ph: { name: "e.g. Lisinopril", dose: "e.g. 50 mg", freq: "e.g. 1x daily", instr: "e.g. take early am with food" },
+    each: 3, min: 6, max: 20, copiesMax: 20,
+    tiles: [["Per label", "$3"], ["Minimum", "6 labels"]],
+    // Each line of the label. prefix = how the line starts on the printed label (Bob's format).
+    fields: [
+      { k: "name", label: "Medication / drug", ph: "e.g. Lisinopril", len: 24, prefix: "medn/drug:", req: true },
+      { k: "dose", label: "Dosage", ph: "e.g. 50 mg", len: 12, prefix: "dosage:", half: true },
+      { k: "freq", label: "Frequency", ph: "e.g. 1x daily", len: 16, prefix: "frequency:", half: true },
+      { k: "instr", label: "Instructions", ph: "e.g. take early am with food", len: 28, prefix: "instrns:" }
+    ],
     sample: { src: "/images/pill-sample.png", alt: "Example pillbox label: medn/drug: xyz drug, dosage: 50 mg, frequency: 1x daily, instrns: take early am with food", w: 511, h: 173, cap: "Example label. Yours will show the details you type below." },
     steps: ["Type each medication below", "Pay securely with PayPal", "Your labels are printed and mailed to you"],
+    privacy: "Your privacy is guaranteed! The medication details you enter are used only to print your labels. We never share them."
+  },
+  gen: {
+    path: "/labels/",
+    link: "Need labels for anything else? Click here",
+    eyebrow: "New from Fast Find Label",
+    title: "General Labels",
+    tag: "General", what: "general labels",
+    intro: "Labels for anything you need to name, sort or find: tools, supplies, office, computer rooms, workshops, crafts, hobbies, household and more. Up to 3 lines, 24 characters per line.",
+    each: 3, min: 10, max: 30, copiesMax: 50,
+    tiles: [["Per label", "$3"], ["Minimum", "10 labels"]],
+    fields: [
+      { k: "l1", label: "Line 1", ph: "e.g. GARAGE TOOLS", len: 24, req: true },
+      { k: "l2", label: "Line 2 (optional)", ph: "e.g. Drill bits", len: 24 },
+      { k: "l3", label: "Line 3 (optional)", ph: "e.g. Shelf B", len: 24 }
+    ],
+    steps: ["Type each label below", "Pay securely with PayPal", "Your labels are printed and mailed to you"],
+    privacy: "Your privacy is guaranteed! What you type is used only to print your labels. We never share it."
+  },
+  // Words shared by the custom label pages.
+  custom: {
+    free: "Free shipping",
     formTitle: "Your labels",
-    lab: "Label {n}", add: "+ Add another label", remove: "Remove",
-    count: "{n} label(s)", left: "{n} more can be added",
-    privacy: "Your privacy is guaranteed! The medication details you enter are used only to print your labels. We never share them.",
+    lab: "Label {n}", add: "+ Add a different label", remove: "Remove",
+    copies: "How many of this label?",
+    count: "{n} labels", left: "{n} more different labels can be added",
+    short: "Minimum {min} labels. Add {n} more (or more copies) to order.",
     shipTitle: "Where should we mail them?",
     back: "← Back to phone labels",
-    thanks: "Thank you, {name}! Your order for {q} pillbox labels is paid. Total: ${total}. PayPal will email your receipt."
+    thanks: "Thank you, {name}! Your order for {q} {what} is paid. Total: ${total}. PayPal will email your receipt."
   },
   // The map that opens from the tagline. x and y are positions on a 300 x 180 map.
   map: {
@@ -93,7 +119,7 @@ export const C = {
   policyNote: "Last updated November 2026.",
   policies: [
     { t: "Shipping", body: [
-      "We ship to US addresses only. Shipping is $3 per order. The 12 and 20 label packs and pillbox labels ship free.",
+      "We ship to US addresses only. Shipping is $3 per order. The 12 and 20 label packs, pillbox labels and general labels ship free.",
       "Labels are mailed by US Mail. Please allow 5 to 7 days for delivery."
     ] },
     { t: "Returns and refunds", body: [

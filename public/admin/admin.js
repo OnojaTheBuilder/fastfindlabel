@@ -58,8 +58,8 @@
     if (!data.orders.length) { L.innerHTML = `<p class="empty">${filter === 'unprinted' ? 'All caught up. No orders waiting to print.' : 'No orders here yet.'}</p>`; return; }
     L.innerHTML = data.orders.map((o) => `
       <article class="order${o.status === 'check' ? ' check' : ''}" data-id="${esc(o.id)}">
-        <div class="row spread"><span><span class="pack">${o.pack_q} ${o.kind === 'pill' ? 'pillbox labels' : 'labels'}</span>${o.kind === 'pill' ? ' <span class="fac">Pillbox</span>' : ''}${o.facility ? ' <span class="fac">Care facility</span>' : ''}${o.ref ? ` <span class="ref">via ${esc(o.ref)}</span>` : ''}</span><span class="status">${esc(label(o.status))}</span></div>
-        ${o.kind === 'pill' ? pillBlock(o) : `<div class="tel">${esc(o.tel)}</div>`}
+        <div class="row spread"><span><span class="pack">${o.pack_q} ${KIND[o.kind] ? KIND[o.kind].what : 'labels'}</span>${KIND[o.kind] ? ` <span class="fac">${KIND[o.kind].tag}</span>` : ''}${o.facility ? ' <span class="fac">Care facility</span>' : ''}${o.ref ? ` <span class="ref">via ${esc(o.ref)}</span>` : ''}</span><span class="status">${esc(label(o.status))}</span></div>
+        ${KIND[o.kind] ? pillBlock(o) : `<div class="tel">${esc(o.tel)}</div>`}
         ${o.status === 'check' ? '<p class="warn">PayPal flagged this payment (amount mismatch or still pending). Check it in PayPal before shipping.</p>' : ''}
         <div class="addr"><strong>${esc(o.name)}</strong><br>${o.facility ? `${esc(o.facility)}<br>` : ''}${esc([o.street, o.apt].filter(Boolean).join(' '))}<br>${esc(o.city)} ${esc(o.state)} ${esc(o.zip)}</div>
         <div class="meta">${esc(o.email)} · ${money(o.total)} · ${when(o.paid_at || o.created_at)} · ${esc(o.id)}</div>
@@ -67,11 +67,17 @@
         <label class="credit">Order taker: <select data-credit>${creditOpts(o.ref)}</select></label>
       </article>`).join('');
   }
-  // Pillbox orders: one label per medication, 4 lines in Bob's format (same words as C.pill.prefix in content.js).
+  // Custom label orders (pillbox, general): each label's printed lines, and how many copies.
+  // Pillbox lines use Bob's format (same words as C.pill.fields[].prefix in content.js).
+  const KIND = {
+    pill: { tag: 'Pillbox', what: 'pillbox labels', lines: (m) => [`medn/drug: ${m.name || ''}`, `dosage: ${m.dose || ''}`, `frequency: ${m.freq || ''}`, `instrns: ${m.instr || ''}`] },
+    gen: { tag: 'General', what: 'general labels', lines: (m) => [m.l1, m.l2, m.l3].filter(Boolean) }
+  };
   const meds = (o) => { try { return JSON.parse(o.meds || '[]'); } catch { return []; } };
-  const pillLines = (m) => [`medn/drug: ${m.name}`, `dosage: ${m.dose || ''}`, `frequency: ${m.freq || ''}`, `instrns: ${m.instr || ''}`];
-  const pillText = (o) => meds(o).map((m) => pillLines(m).join('\n')).join('\n\n');
-  const pillBlock = (o) => `<ol class="meds">${meds(o).map((m) => `<li>${pillLines(m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</li>`).join('')}</ol>
+  const pillLines = (o, m) => KIND[o.kind].lines(m);
+  const copies = (m) => (m.qty > 1 ? m.qty : 1);
+  const pillText = (o) => meds(o).map((m) => pillLines(o, m).join('\n') + (copies(m) > 1 ? `\n(print ${copies(m)})` : '')).join('\n\n');
+  const pillBlock = (o) => `<ol class="meds">${meds(o).map((m) => `<li>${pillLines(o, m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}${copies(m) > 1 ? `<em class="copies">Print ${copies(m)}</em>` : ''}</li>`).join('')}</ol>
         <p><button type="button" class="small ghost" data-copymeds>Copy label text</button></p>`;
   // Who gets credit for an order. Filled in by the partner link automatically; Bob can change it here.
   const creditOpts = (ref) => {

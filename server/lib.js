@@ -93,19 +93,26 @@ export const ip = (request) => request.headers.get('cf-connecting-ip') || 'local
 export function validateOrder(b) {
   if (!b || typeof b !== 'object') return { error: 'Missing order details.' };
   const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
-  const pill = b.kind === 'pill';
+  const custom = b.kind === 'pill' || b.kind === 'gen';
   let head;
-  if (pill) {
-    // Pillbox medication labels: 1 to 20 labels, priced on the server, free shipping, no phone number.
-    const L = C.pill.len;
-    const meds = (Array.isArray(b.meds) ? b.meds : []).slice(0, C.pill.max + 1).map((m) => ({
-      name: str(m && m.name, L.name), dose: str(m && m.dose, L.dose), freq: str(m && m.freq, L.freq), instr: str(m && m.instr, L.instr)
-    })).filter((m) => m.name || m.dose || m.freq || m.instr);
-    if (!meds.length) return { error: 'Please enter at least one medication.' };
-    if (meds.length > C.pill.max) return { error: `Up to ${C.pill.max} labels per order.` };
-    if (meds.some((m) => !m.name)) return { error: 'Please enter the medication name on every label.' };
-    const tier = C.pill.price.find((t) => meds.length <= t.max);
-    head = { kind: 'pill', meds: JSON.stringify(meds), pack_q: meds.length, facility: '', shipping: 0, total: tier.p, tel: '' };
+  if (custom) {
+    // Custom labels (pillbox, general): each label has its own lines and a number of copies.
+    // Price = labels x C[kind].each, free shipping, no phone number. Priced on the server only.
+    const K = C[b.kind];
+    const items = (Array.isArray(b.items) ? b.items : Array.isArray(b.meds) ? b.meds : []).slice(0, K.max + 1).map((m) => {
+      const it = {};
+      for (const fl of K.fields) it[fl.k] = str(m && m[fl.k], fl.len);
+      const q = Number.parseInt(m && m.qty, 10);
+      it.qty = q >= 1 ? Math.min(q, K.copiesMax) : 1;
+      return it;
+    }).filter((it) => K.fields.some((fl) => it[fl.k]));
+    if (!items.length) return { error: 'Please type at least one label.' };
+    if (items.length > K.max) return { error: `Up to ${K.max} different labels per order.` };
+    const req = K.fields.find((fl) => fl.req);
+    if (req && items.some((it) => !it[req.k])) return { error: `Please fill in "${req.label}" on every label.` };
+    const count = items.reduce((n, it) => n + it.qty, 0);
+    if (count < K.min) return { error: `Minimum ${K.min} labels per order. Add more labels or copies.` };
+    head = { kind: b.kind, meds: JSON.stringify(items), pack_q: count, facility: '', shipping: 0, total: count * K.each, tel: '' };
   } else {
     const pack = Number.parseInt(b.pack, 10);
     if (!(pack >= 0 && pack < PACKS.length)) return { error: 'Please choose a pack.' };
@@ -122,7 +129,7 @@ export function validateOrder(b) {
       tel: `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
     };
   }
-  const facility = !!head.facility || (b.facility === '1' || b.facility === true) && !pill;
+  const facility = !!head.facility || (b.facility === '1' || b.facility === true) && !custom;
   const o = {
     ...head,
     name: str(b.name, 80), email: str(b.email, 120).toLowerCase(),
