@@ -64,6 +64,7 @@
         <div class="addr"><strong>${esc(o.name)}</strong><br>${o.facility ? `${esc(o.facility)}<br>` : ''}${esc([o.street, o.apt].filter(Boolean).join(' '))}<br>${esc(o.city)} ${esc(o.state)} ${esc(o.zip)}</div>
         <div class="meta">${esc(o.email)} · ${money(o.total)} · ${when(o.paid_at || o.created_at)} · ${esc(o.id)}</div>
         <div class="row" style="margin-top:.6rem">${actions(o)}</div>
+        <label class="credit">Order taker: <select data-credit>${creditOpts(o.ref)}</select></label>
       </article>`).join('');
   }
   // Pillbox orders: one label per medication, 4 lines in Bob's format (same words as C.pill.prefix in content.js).
@@ -72,6 +73,12 @@
   const pillText = (o) => meds(o).map((m) => pillLines(m).join('\n')).join('\n\n');
   const pillBlock = (o) => `<ol class="meds">${meds(o).map((m) => `<li>${pillLines(m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</li>`).join('')}</ol>
         <p><button type="button" class="small ghost" data-copymeds>Copy label text</button></p>`;
+  // Who gets credit for an order. Filled in by the partner link automatically; Bob can change it here.
+  const creditOpts = (ref) => {
+    const list = (data.partners || []).slice();
+    if (ref && !list.some((p) => p.code === ref)) list.push({ code: ref, name: ref });
+    return `<option value="">Nobody (Bob)</option>${list.map((p) => `<option value="${esc(p.code)}"${p.code === ref ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}`;
+  };
   const label = (s) => ({ paid: 'Not printed', printed: 'Printed', shipped: 'Shipped', check: 'Check payment', refunded: 'Refunded' })[s] || s;
   function actions(o) {
     const b = (st, t, cls = 'small') => `<button type="button" class="${cls}" data-set="${st}">${t}</button>`;
@@ -129,6 +136,12 @@
     const b = e.target.closest('button[data-set]'); if (!b) return;
     b.disabled = true;
     try { await setStatus([b.closest('.order').dataset.id], b.dataset.set); } catch (err) { msg(err.message); b.disabled = false; }
+  });
+  $('#list').addEventListener('change', async (e) => {
+    const sel = e.target.closest('select[data-credit]'); if (!sel) return;
+    sel.disabled = true;
+    try { await api('/api/admin/orders', { method: 'POST', body: JSON.stringify({ ids: [sel.closest('.order').dataset.id], credit: sel.value }) }); msg('Order taker saved.'); await load(); }
+    catch (err) { msg(err.message); sel.disabled = false; }
   });
   $('#copy30').addEventListener('click', () => copy30().catch((e) => msg(e.message)));
   $('#markBatch').addEventListener('click', async () => {
