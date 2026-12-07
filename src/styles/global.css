@@ -109,3 +109,5 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .qbox input{width:3.2rem;height:2.6rem;border:0;text-align:center;font:800 1.15rem 'Figtree',system-ui,sans-serif;color:var(--ink);-moz-appearance:textfield}
 .qbox input::-webkit-outer-spin-button,.qbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pshort{margin:0;padding:.8rem 1rem;border-radius:14px;background:#fff4c2;border:2px solid var(--ink);font-weight:700}
+#pf[data-kind=gen] .medn::before{content:"🏷️"}
+.tier strong{font-size:clamp(1.5rem,6vw,2.1rem)}
