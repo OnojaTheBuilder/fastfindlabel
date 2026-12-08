@@ -76,9 +76,12 @@
   const meds = (o) => { try { return JSON.parse(o.meds || '[]'); } catch { return []; } };
   const pillLines = (o, m) => KIND[o.kind].lines(m);
   const copies = (m) => (m.qty > 1 ? m.qty : 1);
-  const pillText = (o) => meds(o).map((m) => pillLines(o, m).join('\n') + (copies(m) > 1 ? `\n(print ${copies(m)})` : '')).join('\n\n');
-  const pillBlock = (o) => `<ol class="meds">${meds(o).map((m) => `<li>${pillLines(o, m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}${copies(m) > 1 ? `<em class="copies">Print ${copies(m)}</em>` : ''}</li>`).join('')}</ol>
-        <p><button type="button" class="small ghost" data-copymeds>Copy label text</button></p>`;
+  // Each label as a white "frame" with only its own lines, and a Copy button that copies just those lines
+  // (ready to paste into one Nelko text box). The copies count stays outside the frame.
+  const pillBlock = (o) => `<ol class="meds">${meds(o).map((m, i) => `<li>
+          <div class="frame">${pillLines(o, m).map((l) => `<span>${esc(l) || '&nbsp;'}</span>`).join('')}</div>
+          <div class="frow"><button type="button" class="small" data-copyone="${i}">Copy label ${i + 1}</button>${copies(m) > 1 ? `<em class="copies">Print ${copies(m)}</em>` : '<em class="copies one">Print 1</em>'}</div>
+        </li>`).join('')}</ol>`;
   // Who gets credit for an order. Filled in by the partner link automatically; Bob can change it here.
   const creditOpts = (ref) => {
     const list = (data.partners || []).slice();
@@ -133,10 +136,12 @@
     filter = b.dataset.f; cancelBatch(); load().catch(() => {});
   });
   $('#list').addEventListener('click', async (e) => {
-    const c = e.target.closest('button[data-copymeds]');
+    const c = e.target.closest('button[data-copyone]');
     if (c) {
       const o = data.orders.find((x) => x.id === c.closest('.order').dataset.id);
-      try { await navigator.clipboard.writeText(pillText(o)); c.textContent = 'Copied!'; } catch { msg('Could not copy. Select the text and copy it by hand.'); }
+      const m = meds(o)[Number(c.dataset.copyone)];
+      try { await navigator.clipboard.writeText(pillLines(o, m).join('\n')); c.textContent = 'Copied ✓'; setTimeout(() => { c.textContent = `Copy label ${Number(c.dataset.copyone) + 1}`; }, 2500); }
+      catch { msg('Could not copy. Press and hold the label text to copy it by hand.'); }
       return;
     }
     const b = e.target.closest('button[data-set]'); if (!b) return;
