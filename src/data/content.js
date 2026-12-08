@@ -2,6 +2,8 @@
 const EMAIL = "info@fastfindlabel.com";
 export const C = {
   brand: "Fast Find Label",
+  // Lead-in statement at the very top of the home page (Bob's wording; source: Allstate Protection Plans survey, 2023 data, published March 2024).
+  lead: "Surveys from insurers like Allstate Protection Plans have found that roughly 8% of U.S. smartphone owners permanently lose a phone in a given year.",
   tagline: "Your Phone's way Home",
   // Search result description (keep under about 155 characters).
   seoDescription: "Phone return labels with the number of someone you trust, so whoever finds your lost phone has a number to call. Waterproof, no app. From $10, USA.",

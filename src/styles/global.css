@@ -111,3 +111,4 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .pshort{margin:0;padding:.8rem 1rem;border-radius:14px;background:#fff4c2;border:2px solid var(--ink);font-weight:700}
 #pf[data-kind=gen] .medn::before{content:"🏷️"}
 .tier strong{font-size:clamp(1.5rem,6vw,2.1rem)}
+.lead{margin:0 0 1.2rem;padding:.8rem 1rem;border-left:5px solid var(--sun);background:#fff;border-radius:0 12px 12px 0;font-weight:700;font-size:1.05rem;color:var(--ink)}
