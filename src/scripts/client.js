@@ -12,7 +12,7 @@ const ref = (() => {
     const s = JSON.parse(localStorage.getItem('ffl_ref') || 'null');
     if (s && Date.now() - s.t < REF_DAYS * 864e5) return s.c;
   } catch { /* storage blocked */ }
-  return /^[a-z0-9][a-z0-9-]{1,29}$/.test(fresh) ? fresh : '';
+  return fresh !== 'none' && /^[a-z0-9][a-z0-9-]{1,29}$/.test(fresh) ? fresh : '';
 })();
 
 
