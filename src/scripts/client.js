@@ -2,11 +2,12 @@ import { C } from '../data/content.js';
 const $ = (s) => document.querySelector(s);
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 
-// Partner link (fastfindlabel.com/?ref=name): remember it for 30 days so the partner gets credit.
+// Partner link (fastfindlabel.com/?ref=name): remember it for 30 days so the partner gets credit. ?ref=none clears it.
 const REF_DAYS = 30;
 const ref = (() => {
   const fresh = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase();
   try {
+    if (fresh === 'none') { localStorage.removeItem('ffl_ref'); return ''; } // fastfindlabel.com/?ref=none forgets any partner link
     if (/^[a-z0-9][a-z0-9-]{1,29}$/.test(fresh)) { localStorage.setItem('ffl_ref', JSON.stringify({ c: fresh, t: Date.now() })); return fresh; }
     const s = JSON.parse(localStorage.getItem('ffl_ref') || 'null');
     if (s && Date.now() - s.t < REF_DAYS * 864e5) return s.c;
