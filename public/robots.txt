@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /partner/
-Sitemap: https://fastfindlabel.com/sitemap.xml
+Sitemap: https://cellfindnow.com/sitemap.xml

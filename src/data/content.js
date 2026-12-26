@@ -1,7 +1,7 @@
 // All site text lives here. Edit the text between the quotes.
-const EMAIL = "info@fastfindlabel.com";
+const EMAIL = "cellfindnow@gmail.com";
 export const C = {
-  brand: "Fast Find Label",
+  brand: "CellFindNow",
   // Lead-in statement at the very top of the home page (Bob's wording; source: Allstate Protection Plans survey, 2023 data, published March 2024).
   lead: "Surveys from insurers like Allstate Protection Plans have found that roughly 8% of U.S. smartphone owners permanently lose a phone in a given year.",
   tagline: "Your Phone's way Home",
@@ -10,11 +10,11 @@ export const C = {
   intro: [
     "An adhesive label with the phone number of someone you trust, a relative or close friend, <strong>NOT</strong> the number of the lost phone.",
     "The label can be placed on the back of your phone or on the phone case. It is thermal printed, smear proof and waterproof.",
-    "A Fast Find Label could also be used for car & house keys, wallets, purses, pet collars, golf clubs, glasses & sunglasses, chargers, various electronics, umbrellas, luggage, passports, headphones, bags and anything else that could be subject to a state of being lost or missing."
+    "A CellFindNow label could also be used for car & house keys, wallets, purses, pet collars, golf clubs, glasses & sunglasses, chargers, various electronics, umbrellas, luggage, passports, headphones, bags and anything else that could be subject to a state of being lost or missing."
   ],
   images: [
-    { src: "/images/phone-back.jpg", alt: "Phone back with a Fast Find Label sticker near the bottom", w: 491, h: 900 },
-    { src: "/images/phone-case.jpg", alt: "Wallet phone case with a Fast Find Label sticker inside the flap", w: 634, h: 854 }
+    { src: "/images/phone-back.jpg", alt: "Phone back with a CellFindNow sticker near the bottom", w: 491, h: 900 },
+    { src: "/images/phone-case.jpg", alt: "Wallet phone case with a CellFindNow sticker inside the flap", w: 634, h: 854 }
   ],
   get: "Get My Labels",
   shipNote: "(Shipping To USA only.)",
@@ -40,7 +40,7 @@ export const C = {
     tel: "Phone number to print on the label.",
     telHint: "10-digit US number of a relative or friend, <strong>NOT</strong> the number of the phone being labeled.",
     telLook: "Your label will look <strong>exactly</strong> like those in the images, except the 555 number will be the phone number submitted on the order form.",
-    lookImg: { src: "/images/label-sample.png?v=2", alt: "Sample label: if found, call 555-555-5555, info@fastfindlabel.com, © 2026 RFR FastFindLabel", w: 511, h: 173 },
+    lookImg: { src: "/images/label-sample.png", alt: "Sample label: if found, call 555-555-5555, cellfindnow@gmail.com, © 2026 RFR CellFindNow", w: 511, h: 173 },
     name: "Your name", email: "Your email", street: "Street address", apt: "Apt/Suite (optional)",
     city: "City", state: "State", zip: "ZIP",
     total: "Order total", pay: "Pay with PayPal",
@@ -55,7 +55,7 @@ export const C = {
   pill: {
     path: "/pillbox/",
     link: "Need pillbox medication labels? Click here",
-    eyebrow: "New from Fast Find Label",
+    eyebrow: "New from CellFindNow",
     title: "Pillbox Medication Labels",
     tag: "Pillbox", what: "pillbox labels",
     intro: "Clear, printed labels for your pill box. One label for each medication, with the name, dosage, how often and instructions.",
@@ -75,7 +75,7 @@ export const C = {
   gen: {
     path: "/labels/",
     link: "Need labels for anything else? Click here",
-    eyebrow: "New from Fast Find Label",
+    eyebrow: "New from CellFindNow",
     title: "General Labels",
     tag: "General", what: "general labels",
     intro: "Labels for anything you need to name, sort or find: tools, supplies, office, computer rooms, workshops, crafts, hobbies, household and more. Up to 3 lines, 24 characters per line.",
@@ -141,6 +141,6 @@ export const C = {
       "The label helps a finder reach someone you trust. We can't promise a lost phone will be returned."
     ] }
   ],
-  foot: "©2026 RFR FastFindLabel",
-  pausedNote: "Orders open very soon. Questions? Email info@fastfindlabel.com."
+  foot: "©2026 RFR CellFindNow",
+  pausedNote: "Design preview only. Orders are not open on this page."
 };

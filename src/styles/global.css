@@ -1,4 +1,4 @@
-:root{--bg:#F3F8EE;--mint:#BFEBD3;--sky:#BDE0FF;--sun:#FFD84D;--ink:#13294B;--mut:#46587A}
+:root{--bg:#FFF8F1;--mint:#BDEBE4;--sky:#FFD9C7;--sun:#FFB54D;--ink:#0E3B45;--mut:#436069}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1rem/1.65 'Figtree',system-ui,sans-serif}
@@ -34,7 +34,7 @@ footer a{color:#0b57d0;text-decoration:underline}
 .btn:disabled{opacity:.35;cursor:default}.btn:disabled:hover{background:var(--ink);color:#fff}
 .btn.sm{font-size:1rem;padding:.6rem 1.2rem}
 dialog{width:min(30rem,calc(100vw - 2rem));border:3px solid var(--ink);border-radius:20px;padding:1.4rem;background:var(--bg);color:var(--ink);box-shadow:6px 6px 0 var(--sun)}
-dialog::backdrop{background:rgba(19,41,75,.45)}
+dialog::backdrop{background:rgba(14,59,69,.45)}
 dialog h2{font-size:1.6rem;margin:0 2rem .8rem 0}
 dialog svg{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:14px}
 .route{fill:none;stroke:#2a9d8f;stroke-width:4;stroke-dasharray:8 6;stroke-linecap:round}
@@ -60,7 +60,7 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .about{font-size:.9rem}
 .doc{max-width:42rem;margin:0 auto;padding:1rem 0 2rem}.doc h1{font-size:2.2rem;margin:.4rem 0}.doc h2{font-size:1.3rem;margin:1.6rem 0 .4rem}
 .doc .meta{color:var(--mut);margin:0 0 1rem}.doc ul{padding-left:1.2rem}.doc li{margin:.25rem 0}.doc .back{margin:0}
-.lookimg{display:block;width:min(20rem,100%);height:auto;margin:.2rem 0 .4rem;background:#fff;border:1px solid #c9cfc2;border-radius:10px;padding:.4rem;box-shadow:0 2px 8px rgba(19,41,75,.12)}
+.lookimg{display:block;width:min(20rem,100%);height:auto;margin:.2rem 0 .4rem;background:#fff;border:1px solid #c9cfc2;border-radius:10px;padding:.4rem;box-shadow:0 2px 8px rgba(14,59,69,.12)}
 /* Pillbox labels page */
 .what1{font-size:1.15rem;margin:0 0 1rem;max-width:36rem}
 #meds{display:grid;gap:1rem}
@@ -74,25 +74,25 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 /* Pillbox page: premium layout */
 .pill{max-width:40rem;margin:0 auto}
 .pback{margin:0 0 1.4rem}.pback a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:.2em}
-.phero{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:1.6rem 1.4rem;box-shadow:0 10px 30px rgba(19,41,75,.10);position:relative;overflow:hidden}
+.phero{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:1.6rem 1.4rem;box-shadow:0 10px 30px rgba(14,59,69,.10);position:relative;overflow:hidden}
 .phero::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0%,transparent 70%);opacity:.45;pointer-events:none}
 .eyebrow{margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#166534}
 .phero h1{font-size:clamp(2rem,8vw,2.8rem);margin:0 0 .7rem}
 .plead{margin:0 0 1.2rem;font-size:1.1rem;max-width:32rem}
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.tier{display:grid;gap:.1rem;padding:.9rem 1rem;border-radius:16px;background:var(--bg);border:1.5px solid rgba(19,41,75,.18)}
+.tier{display:grid;gap:.1rem;padding:.9rem 1rem;border-radius:16px;background:var(--bg);border:1.5px solid rgba(14,59,69,.18)}
 .tier span{font-size:.95rem;font-weight:600}.tier strong{font:900 2.1rem/1 'Fraunces',Georgia,serif}
 .tier:last-child{background:var(--sun);border-color:var(--ink)}
 .pfree{margin:1rem 0 0;font-size:.95rem;font-weight:600}.pfree span{color:#166534;font-weight:900}
 .psample{margin:1.6rem 0 0;display:grid;justify-items:center;gap:.5rem}
-.psample img{width:min(24rem,100%);height:auto;background:#fff;border-radius:12px;padding:.5rem;border:1px solid #c9cfc2;box-shadow:0 6px 18px rgba(19,41,75,.14);transform:rotate(-1.2deg)}
+.psample img{width:min(24rem,100%);height:auto;background:#fff;border-radius:12px;padding:.5rem;border:1px solid #c9cfc2;box-shadow:0 6px 18px rgba(14,59,69,.14);transform:rotate(-1.2deg)}
 .psample figcaption{font-size:.9rem;color:var(--ink);text-align:center}
 .psteps{list-style:none;counter-reset:s;margin:1.8rem 0 1.4rem;padding:0;display:grid;gap:.6rem}
 .psteps li{counter-increment:s;display:flex;align-items:center;gap:.8rem;font-weight:600}
 .psteps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ink);color:#fff;font:800 1rem 'Fraunces',Georgia,serif}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}.phead h2{font-size:1.8rem}
 .pleft{font-size:.9rem;color:var(--ink);opacity:.75}
-.pill .med{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:1rem 1.1rem 1.1rem;box-shadow:0 4px 14px rgba(19,41,75,.08)}
+.pill .med{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:1rem 1.1rem 1.1rem;box-shadow:0 4px 14px rgba(14,59,69,.08)}
 .pill .med legend{display:flex;justify-content:space-between;align-items:center;width:100%;float:left;margin:0 0 .5rem}
 .pill .medn{display:inline-flex;align-items:center;gap:.5rem;font-size:1.15rem}
 .pill .medn::before{content:"💊";font-size:1rem}
@@ -102,7 +102,7 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 .psum{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1rem 1rem;padding:1rem 1.2rem;border-radius:18px;background:var(--ink);color:#fff}
 .psum strong{font:900 2rem/1 'Fraunces',Georgia,serif;grid-row:span 2}.psum span{font-weight:700}.psum small{opacity:.85}
 /* Custom labels: copies stepper and minimum note */
-.qty{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.3rem;padding-top:.7rem;border-top:1.5px dashed rgba(19,41,75,.25);font-weight:700}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.3rem;padding-top:.7rem;border-top:1.5px dashed rgba(14,59,69,.25);font-weight:700}
 .qbox{display:flex;align-items:center;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
 .qbox button{width:2.6rem;height:2.6rem;border:0;background:var(--bg);color:var(--ink);font:800 1.4rem/1 'Figtree',system-ui,sans-serif;cursor:pointer}
 .qbox button:hover{background:var(--sun)}
