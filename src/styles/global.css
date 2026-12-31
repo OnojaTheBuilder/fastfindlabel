@@ -112,3 +112,14 @@ dialog text{font:600 11px 'Figtree',system-ui,sans-serif;fill:var(--ink)}
 #pf[data-kind=gen] .medn::before{content:"🏷️"}
 .tier strong{font-size:clamp(1.5rem,6vw,2.1rem)}
 .lead{margin:0 0 1.2rem;padding:.8rem 1rem;border-left:5px solid var(--sun);background:#fff;border-radius:0 12px 12px 0;font-weight:700;font-size:1.05rem;color:var(--ink)}
+/* New Year greeting */
+.ny{position:relative;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(150deg,#0B1A36,#13294B 55%,#3A1F5C);border:3px solid #FFD84D;border-radius:24px;padding:1.5rem 1.2rem 1.6rem;margin:0 0 1.4rem}
+.ny>*:not(.conf){position:relative}
+.ny h2{color:#FFD84D;font-size:clamp(1.9rem,8vw,2.8rem);margin:0 0 .6rem}
+.ny p{margin:0 auto .9rem;max-width:28rem}
+.ny .nyico{font-size:1.8rem;margin:0 0 .4rem}
+.ny a{display:inline-block;background:#FFD84D;color:#13294B;font-weight:800;text-decoration:none;border-radius:99px;padding:.7rem 1.5rem}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;opacity:.8;animation:fall 5s linear infinite}
+@keyframes fall{to{transform:translateY(320px) rotate(420deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}

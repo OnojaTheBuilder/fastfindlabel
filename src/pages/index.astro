@@ -21,6 +21,13 @@ const schema = [
 ];
 ---
 <Base schema={schema}>
+<section class="ny" id="ny" data-until={C.festive.until} aria-label={C.festive.title}>
+<div class="conf" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`left:${(i * 7.3 + 2) % 98}%;animation-delay:-${(i * 0.7) % 5}s;background:${['#FFD84D','#BFEBD3','#BDE0FF','#FF8A7A'][i % 4]}`}></i>)}</div>
+<p class="nyico" aria-hidden="true">🎆 🎉 🥂</p>
+<h2>{C.festive.title}</h2>
+<p>{C.festive.text}</p>
+<a href="#order">{C.festive.cta}</a>
+</section>
 <p class="lead">{C.lead}</p>
 <header><h1>{C.brand}</h1><p class="tag"><button type="button" id="mapOpen" class="taglink" aria-haspopup="dialog">{C.tagline}</button></p></header>
 <section class="what">{C.intro.map((t) => <p set:html={t} />)}<p class="trust give">{C.give}</p></section>

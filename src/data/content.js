@@ -5,6 +5,8 @@ export const C = {
   // Lead-in statement at the very top of the home page (Bob's wording; source: Allstate Protection Plans survey, 2023 data, published March 2024).
   lead: "Surveys from insurers like Allstate Protection Plans have found that roughly 8% of U.S. smartphone owners permanently lose a phone in a given year.",
   tagline: "Your Phone's way Home",
+  // New Year greeting at the top of the home page. It hides itself after "until".
+  festive: { until: "2027-01-15", title: "Happy New Year 2027!", text: "Wishing you a safe and joyful year. May everything you love find its way home.", cta: "Get My Labels" },
   // Search result description (keep under about 155 characters).
   seoDescription: "Phone return labels with the number of someone you trust, so whoever finds your lost phone has a number to call. Waterproof, no app. From $10, USA.",
   intro: [

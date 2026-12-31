@@ -16,6 +16,10 @@ const ref = (() => {
 })();
 
 
+// New Year greeting: hide it after its end date.
+const ny = $('#ny');
+if (ny && Date.now() > Date.parse(`${ny.dataset.until}T23:59:59`)) ny.hidden = true;
+
 // Shared checkout helpers (phone labels and pillbox labels)
 const post = (url, body) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
   .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok || j.ok === false) { const e = new Error(j.error || C.form.payError); e.retry = j.retry; throw e; } return j; });
